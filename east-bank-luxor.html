@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>East Bank Luxor Tour - Luxor Beyond</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #daa520;
+            --secondary-color: #b8860b;
+            --accent-color: #ffd700;
+            --text-color: #1a1a1a;
+            --light-bg: #fff9e6;
+            --header-overlay: rgba(26, 26, 26, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            line-height: 1.8;
+            background-color: var(--light-bg);
+        }
+
+        .tour-header {
+            height: 70vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .tour-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(var(--header-overlay), rgba(0,0,0,0.8));
+            z-index: 1;
+        }
+
+        .tour-header .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .tour-header h1 {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .tour-header p {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            font-size: 1.25rem;
+        }
+
+        .section-title {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            background: #fff;
+            overflow: hidden;
+            border-bottom: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-bottom: 4px solid var(--accent-color);
+            box-shadow: 0 12px 40px rgba(218,165,32,0.2);
+        }
+
+        .feature-card .card-body {
+            padding: 2rem;
+        }
+
+        .gallery-img {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-img:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .contact-info {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .contact-info .feature-card {
+            background: linear-gradient(135deg, #daa520, #ffd700);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            color: #1a1a1a;
+        }
+
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .contact-info .btn {
+            background: rgba(255,255,255,0.95);
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            background: #fff;
+        }
+
+        .list-unstyled li {
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .list-unstyled li:hover {
+            transform: translateX(5px);
+        }
+
+        .text-success {
+            color: var(--primary-color) !important;
+        }
+
+        .text-warning {
+            color: var(--accent-color) !important;
+        }
+
+        .text-info {
+            color: var(--secondary-color) !important;
+        }
+
+        @media (max-width: 768px) {
+            .tour-header {
+                height: 50vh;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .feature-card .card-body {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="tour-header" style="background-image: url('./images/East\ Bank\ Luxor\ Tour.jpg');">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center">
+                    <h1 class="text-white display-4 mb-4" data-aos="fade-up">East Bank Luxor Tour</h1>
+                    <p class="text-white lead mb-0" data-aos="fade-up" data-aos-delay="100">
+                        Explore the magnificent temples and rich history of Luxor's East Bank
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-5">
+        <div class="container mb-5">
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Tour Description -->
+                    <section class="mb-5">
+                        <h2 class="section-title">Tour Description</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <p>Embark on an unforgettable journey through ancient Egypt's most magnificent temples on Luxor's East Bank. This comprehensive tour takes you through the heart of ancient Thebes, where you'll explore the awe-inspiring Karnak Temple complex and the majestic Luxor Temple.</p>
+                                <p>Walk through history as you discover the Avenue of Sphinxes, massive pylons, grand columns, and intricate hieroglyphics that tell stories of pharaohs and gods. Our expert guide will bring these ancient wonders to life with fascinating historical insights and stories.</p>
+                                <p>Experience the grandeur of ancient Egyptian architecture and learn about the religious and cultural significance of these remarkable temples that have stood for over 3,000 years.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Experience Highlights -->
+                    <section class="mb-5">
+                        <h2 class="section-title">Experience Highlights</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-star me-2"></i>
+                                            Tour Features
+                                        </h5>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="mb-2">✓ Professional Egyptologist guide</li>
+                                            <li class="mb-2">✓ Temple entry tickets</li>
+                                            <li class="mb-2">✓ Hotel pickup & drop-off</li>
+                                            <li>✓ Air-conditioned transport</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-heart me-2"></i>
+                                            Special Inclusions
+                                        </h5>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="mb-2">✓ Karnak Temple complex</li>
+                                            <li class="mb-2">✓ Luxor Temple</li>
+                                            <li class="mb-2">✓ Avenue of Sphinxes</li>
+                                            <li>✓ Historical commentary</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tour Features -->
+                    <section class="mb-5">
+                        <h2 class="section-title">Tour Features</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <div class="text-primary mb-3">
+                                            <i class="fas fa-landmark fa-2x"></i>
+                                        </div>
+                                        <h5>Ancient Temples</h5>
+                                        <p class="mb-0">Explore magnificent temple complexes</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <div class="text-primary mb-3">
+                                            <i class="fas fa-history fa-2x"></i>
+                                        </div>
+                                        <h5>Historical Journey</h5>
+                                        <p class="mb-0">Through ancient Egyptian civilization</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <div class="text-primary mb-3">
+                                            <i class="fas fa-camera fa-2x"></i>
+                                        </div>
+                                        <h5>Photo Opportunities</h5>
+                                        <p class="mb-0">Capture stunning temple views</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Photo Gallery -->
+                    <section class="mb-5">
+                        <h2 class="section-title">Photo Gallery</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <img src="./images/Karnak Temple.jpg" alt="Karnak Temple" class="img-fluid rounded" style="height: 200px; width: 100%; object-fit: cover;">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <img src="./images/Avenue of Sphinxes.jpg" alt="Avenue of Sphinxes" class="img-fluid rounded" style="height: 200px; width: 100%; object-fit: cover;">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <img src="./images/Luxor Temple.jpg" alt="Luxor Temple" class="img-fluid rounded" style="height: 200px; width: 100%; object-fit: cover;">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Important Tips -->
+                    <section class="mb-5">
+                        <h2 class="section-title">Important Tips</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h5 class="text-primary">
+                                            <i class="fas fa-check-circle me-2"></i>
+                                            Do's
+                                        </h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">✓ Wear comfortable shoes</li>
+                                            <li class="mb-2">✓ Bring a hat and sunscreen</li>
+                                            <li class="mb-2">✓ Carry water</li>
+                                            <li class="mb-2">✓ Bring your camera</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5 class="text-primary">
+                                            <i class="fas fa-times-circle me-2"></i>
+                                            Don'ts
+                                        </h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">✗ Don't touch carvings</li>
+                                            <li class="mb-2">✗ No flash photography</li>
+                                            <li class="mb-2">✗ Don't climb on structures</li>
+                                            <li class="mb-2">✗ Don't be late</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Location -->
+                    <section class="mb-5">
+                        <h2 class="section-title">Location</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-map-marker-alt me-2"></i>
+                                            Karnak Temple
+                                        </h5>
+                                        <p class="mb-2">
+                                            <i class="fas fa-map text-primary me-2"></i>
+                                            Luxor, Egypt
+                                        </p>                                   
+                                        <p class="mb-0">
+                                            <i class="fas fa-directions text-primary me-2"></i>
+                                            <a href="https://www.google.com/maps/place/%D8%A7%D9%84%D9%83%D8%B1%D9%86%D9%83%E2%80%AD/@25.7188346,32.6598452,785m/data=!3m2!1e3!4b1!4m6!3m5!1s0x1449159228fec0cd:0xc71ae8c008c259d8!8m2!3d25.7188346!4d32.6572703!16zL20vMDE0d3k0?entry=ttu&g_ep=EgoyMDI1MDIwNS4xIKXMDSoASAFQAw%3D%3D" target="_blank" class="text-decoration-none">
+                                                Get Directions to Karnak Temple
+                                            </a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-map-marker-alt me-2"></i>
+                                            Luxor Temple
+                                        </h5>
+                                        <p class="mb-2">
+                                            <i class="fas fa-map text-primary me-2"></i>
+                                            Luxor, Egypt
+                                        </p>           
+                                        <p class="mb-0">
+                                            <i class="fas fa-directions text-primary me-2"></i>
+                                            <a href="https://www.google.com/maps/place/%D9%85%D8%B9%D8%A8%D8%AF+%D8%A7%D9%84%D8%A7%D9%82%D8%B5%D8%B1%E2%80%AD/@25.6961717,32.6926585,12556m/data=!3m1!1e3!4m10!1m2!2m1!1sLuxor+Temple!3m6!1s0x144915c41edadf61:0x7693895c346c7d81!8m2!3d25.699502!4d32.6390509!15sCgxMdXhvciBUZW1wbGVaDiIMbHV4b3IgdGVtcGxlkgETYXJjaGFlb2xvZ2ljYWxfc2l0ZeABAA!16zL20vMDNwcDd2?entry=ttu&g_ep=EgoyMDI1MDIwNS4xIKXMDSoASAFQAw%3D%3D" target="_blank" class="text-decoration-none">
+                                                Get Directions to Luxor Temple
+                                            </a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Map -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="feature-card">
+                                    <div class="card-body p-0">
+                                        <div class="ratio ratio-16x9">
+                                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3644.8104717547313!2d32.63900464374714!3d25.699675460613033!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x144915d10a72e85b%3A0x95c3f24e652d07e9!2sTemple%20of%20Seti%20I!5e0!3m2!1sen!2seg!4v1690144457705!5m2!1sen!2seg"  
+                                                style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Contact Information -->
+                    <div class="feature-card contact-info sticky-top" style="top: 2rem;">
+                        <div class="card shadow-lg border-0" style="background: #daa520;">
+                            <div class="card-body p-4">
+                                <h4 class="text-center mb-4" style="color: #fff; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">
+                                    <i class="fas fa-comments me-2"></i>Need Help?
+                                </h4>
+                                <div class="d-grid gap-3">
+                                    <a href="https://wa.me/+201061430805" class="btn btn-primary btn-lg" 
+                                       style="background: rgba(255,255,255,0.95); color: #daa520; font-weight: 600; padding: 20px 30px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fab fa-whatsapp me-2" style="font-size: 1.5rem;"></i>
+                                            <span style="font-size: 1.2rem;">Chat on WhatsApp</span>
+                                        </div>
+                                    </a>
+                                    <a href="mailto:luxorbeyond@gmail.com" class="btn" 
+                                       style="background: rgba(255,255,255,0.2); color: white; font-weight: 500; padding: 20px 30px; border-radius: 50px; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fas fa-envelope me-2" style="font-size: 1.3rem;"></i>
+                                            <span style="font-size: 1.2rem;">Email Us</span>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="text-center mt-4" style="color: rgba(255,255,255,0.95); font-size: 0.95rem;">
+                                    <i class="fas fa-clock me-1"></i> Available 24/7
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

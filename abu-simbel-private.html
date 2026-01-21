@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abu Simbel Private Tour - Luxor Beyond</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #daa520;
+            --secondary-color: #b8860b;
+            --accent-color: #ffd700;
+            --text-color: #1a1a1a;
+            --light-bg: #fff9e6;
+            --header-overlay: rgba(26, 26, 26, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            line-height: 1.8;
+            background-color: var(--light-bg);
+        }
+
+        .tour-header {
+            height: 70vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .tour-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(var(--header-overlay), rgba(0,0,0,0.8));
+            z-index: 1;
+        }
+
+        .tour-header .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .tour-header h1 {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .tour-header p {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            font-size: 1.25rem;
+        }
+
+        .section-title {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            background: #fff;
+            overflow: hidden;
+            border-bottom: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-bottom: 4px solid var(--accent-color);
+            box-shadow: 0 12px 40px rgba(218,165,32,0.2);
+        }
+
+        .feature-card .card-body {
+            padding: 2rem;
+        }
+
+        .gallery-img {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-img:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .contact-info {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .contact-info .feature-card {
+            background: linear-gradient(135deg, #daa520, #ffd700);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            color: #1a1a1a;
+        }
+
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .contact-info .btn {
+            background: rgba(255,255,255,0.95);
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            background: #fff;
+        }
+
+        .list-unstyled li {
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .list-unstyled li:hover {
+            transform: translateX(5px);
+        }
+
+        .text-success {
+            color: var(--primary-color) !important;
+        }
+
+        .text-warning {
+            color: var(--accent-color) !important;
+        }
+
+        .text-info {
+            color: var(--secondary-color) !important;
+        }
+
+        @media (max-width: 768px) {
+            .tour-header {
+                height: 50vh;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .feature-card .card-body {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="tour-header" style="background-image: url('./images/abu simbel1.jpg');">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center">
+                    <h1 class="text-white mb-4" data-aos="fade-down">Abu Simbel Private Tour</h1>
+                    <p class="text-white mb-0" data-aos="fade-up" data-aos-delay="200">
+                        Experience the magnificence of Abu Simbel in a private tour
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Tour Description -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Tour Description</h2>
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <h5 class="text-primary mb-3">
+                                                    <i class="fas fa-info-circle me-2"></i>
+                                                    Overview
+                                                </h5>
+                                                <p>Embark on a private journey to Abu Simbel, one of Egypt's most spectacular monuments. Built by Ramesses II, these massive rock temples are a testament to ancient Egyptian engineering and artistry. With a private guide, you'll have the flexibility to explore at your own pace and learn in-depth about the temples' history and significance.</p>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-4">
+                                            <div class="col-md-6">
+                                                <h5 class="text-primary mb-3">
+                                                    <i class="fas fa-clock me-2"></i>
+                                                    Tour Duration
+                                                </h5>
+                                                <ul class="list-unstyled">
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-check text-success me-2"></i>
+                                                        Full Day (10-12 hours)
+                                                    </li>
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-check text-success me-2"></i>
+                                                        Early morning departure
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h5 class="text-primary mb-3">
+                                                    <i class="fas fa-list me-2"></i>
+                                                    Highlights
+                                                </h5>
+                                                <ul class="list-unstyled">
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-check text-success me-2"></i>
+                                                        Private guided tour
+                                                    </li>
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-check text-success me-2"></i>
+                                                        Explore at your own pace
+                                                    </li>
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-check text-success me-2"></i>
+                                                        Expert Egyptologist guide
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Temple Features -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Temple Features</h2>
+                        <div class="row g-4">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                                        <div class="feature-card h-100">
+                                            <div class="card-body">
+                                                <h5><i class="fas fa-landmark me-2 text-primary"></i>Great Temple</h5>
+                                                <ul class="list-unstyled">
+                                                    <li class="mb-2">Massive facade with colossi</li>
+                                                    <li class="mb-2">Inner sanctuary</li>
+                                                    <li class="mb-2">Battle of Kadesh reliefs</li>
+                                                    <li class="mb-2">Solar alignment phenomenon</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                                        <div class="feature-card h-100">
+                                            <div class="card-body">
+                                                <h5><i class="fas fa-monument me-2 text-primary"></i>Temple of Nefertari</h5>
+                                                <ul class="list-unstyled">
+                                                <li class="mb-2">Dedicated to Hathor</li>
+                                                <li class="mb-2">Queen's statues</li>
+                                                <li class="mb-2">Beautiful wall paintings</li>
+                                                <li class="mb-2">Unique architecture</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="mb-5">
+                        <h2 class="section-title">Visitor Information</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-clock me-2"></i>
+                                            Opening Hours
+                                        </h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <i class="fas fa-sun text-warning me-2"></i>
+                                                Summer (April - September): 5:00 AM - 6:00 PM
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-cloud-sun text-primary me-2"></i>
+                                                Winter (October - March): 6:00 AM - 5:00 PM
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-info-circle text-info me-2"></i>
+                                                Best time to visit: Early morning
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-exclamation-circle me-2"></i>
+                                            Important Notes
+                                        </h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <i class="fas fa-camera text-primary me-2"></i>
+                                                Camera fee: 300 EGP
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-walking text-primary me-2"></i>
+                                                Comfortable walking shoes recommended
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-sun text-warning me-2"></i>
+                                                Sun protection advised
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-tshirt text-primary me-2"></i>
+                                                Modest dress required
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Photo Gallery -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Photo Gallery</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="gallery-img">
+                                    <img src="./images/abu simbel2.jpg" alt="Abu Simbel Temples" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="gallery-img">
+                                    <img src="./images/Abu Simbel Interior.jpg" alt="Temple Interior" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="gallery-img">
+                                    <img src="./images/Nefertari Temple.jpg" alt="Temple of Nefertari" class="img-fluid">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tour Services -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Tour Services</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-user-tie text-primary mb-3"></i><br>Guide Service</h5>
+                                        <p>Private Egyptologist<br>Personalized experience</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-car text-primary mb-3"></i><br>Transportation</h5>
+                                        <p>Private air-conditioned vehicle<br>Hotel pickup & drop-off</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </section>
+
+                    <!-- Important Tips -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Important Tips</h2>
+                        <div class="row g-4">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                                        <div class="feature-card h-100">
+                                            <div class="card-body">
+                                                <h5><i class="fas fa-check-circle me-2 text-primary"></i>Do's</h5>
+                                                <ul class="list-unstyled">
+                                                    <li class="mb-2">Arrive early</li>
+                                                    <li class="mb-2">Bring your passport</li>
+                                                    <li class="mb-2">Wear comfortable shoes</li>
+                                                    <li class="mb-2">Stay hydrated</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                                        <div class="feature-card h-100">
+                                            <div class="card-body">
+                                        <h5><i class="fas fa-times-circle me-2 text-primary"></i>Don'ts</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">Don't be late</li>
+                                            <li class="mb-2">No flash photography inside</li>
+                                            <li class="mb-2">Don't touch the reliefs</li>
+                                            <li class="mb-2">Don't forget sun protection</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Location -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Location</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <div class="ratio ratio-16x9 mb-4">
+                                    <iframe 
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3644.8104717547313!2d31.6269994!3d22.3402!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x143aa988b126097f%3A0xa7d3cc6618f898d2!2sAbu%20Simbel%20Temples!5e0!3m2!1sen!2seg!4v1690144457705!5m2!1sen!2seg" 
+                                        style="border:0;" 
+                                        allowfullscreen="" 
+                                        loading="lazy" 
+                                        referrerpolicy="no-referrer-when-downgrade">
+                                    </iframe>
+                                </div>
+                                <div class="p-3">
+                                    <p class="mb-2">
+                                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                        Abu Simbel, Aswan Governorate, Egypt
+                                    </p>
+                                    <p class="mb-0">
+                                        <i class="fas fa-directions text-primary me-2"></i>
+                                        <a href="https://www.google.com/maps/place/%D9%85%D8%B9%D8%A7%D8%A8%D8%AF+%D8%A3%D8%A8%D9%88+%D8%B3%D9%85%D8%A8%D9%84%E2%80%AD/@22.3372319,31.6283739,806m/data=!3m2!1e3!4b1!4m6!3m5!1s0x143aa988b126055b:0xa7d3cc6618f898d2!8m2!3d22.3372319!4d31.625799!16zL20vMDF4am5r?entry=ttu&g_ep=EgoyMDI1MDExNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="text-decoration-none">
+                                            Get Directions
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Contact Information -->
+                    <div class="feature-card contact-info sticky-top" style="top: 2rem;">
+                        <div class="card shadow-lg border-0" style="background: #daa520;">
+                            <div class="card-body p-4">
+                                <h4 class="text-center mb-4" style="color: #fff; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">
+                                    <i class="fas fa-comments me-2"></i>Need Help?
+                                </h4>
+                                <div class="d-grid gap-3">
+                                    <a href="https://wa.me/+201061430805" class="btn btn-primary btn-lg" 
+                                       style="background: rgba(255,255,255,0.95); color: #daa520; font-weight: 600; padding: 20px 30px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fab fa-whatsapp me-2" style="font-size: 1.5rem;"></i>
+                                            <span style="font-size: 1.2rem;">Chat on WhatsApp</span>
+                                        </div>
+                                    </a>
+                                    <a href="mailto:luxorbeyond@gmail.com" class="btn" 
+                                       style="background: rgba(255,255,255,0.2); color: white; font-weight: 500; padding: 20px 30px; border-radius: 50px; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fas fa-envelope me-2" style="font-size: 1.3rem;"></i>
+                                            <span style="font-size: 1.2rem;">Email Us</span>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="text-center mt-4" style="color: rgba(255,255,255,0.95); font-size: 0.95rem;">
+                                    <i class="fas fa-clock me-1"></i> Available 24/7
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Luxor Beyond </title>
+  <!-- Add Bootstrap Library -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Add Animate.css Library -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    /* General Improvements */
+    :root {
+      --primary-color: #2C3E50;     /* كحلي داكن */
+      --secondary-color: #FFD700;   /* ذهبي لامع */
+      --accent-color: #1E4F78;     /* أزرق ملكي */
+      --bg-light: #F5F5F5;         /* أبيض مائل للرمادي */
+      --dark-color: #1B2631;       /* كحلي غامق */
+      --gold-gradient: linear-gradient(45deg, #FFD700, #FDB931);
+      --text-color: #333333;
+      --light-bg: #f8f9fa;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-color);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Improve Navigation Bar */
+    .navbar {
+      background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+      padding: 15px 0;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white !important;
+    }
+
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 15px;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--secondary-color);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Improve Hero Section */
+    .hero-section {
+      height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('./images/logo4.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding-top: 20vh;
+    }
+
+    .hero-title {
+      font-size: 4.5rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      background: linear-gradient(45deg, #fff, var(--secondary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.8rem;
+      color: var(--secondary-color);
+      margin-bottom: 40px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Improve Tour Cards */
+    .tour-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+      margin-bottom: 30px;
+      background: white;
+    }
+
+    .tour-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .tour-card img {
+      height: 250px;
+      object-fit: cover;
+      transition: all 0.5s ease;
+    }
+
+    .tour-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .tour-card .card-img-overlay {
+      background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.8));
+      opacity: 0;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .tour-card:hover .card-img-overlay {
+      opacity: 1;
+    }
+
+    .tour-card .tour-details {
+      color: white;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .tour-card:hover .tour-details {
+      transform: translateY(0);
+    }
+
+    .tour-card .badge {
+      font-size: 0.9rem;
+      padding: 8px 15px;
+      border-radius: 25px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .tour-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--secondary-color);
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-book-now {
+      background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-book-now:hover {
+      background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Improve Footer */
+    footer {
+      background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+      color: white;
+      padding: 60px 0 30px;
+    }
+
+    /* Additional Effects */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .floating {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .custom-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 25px;
+      transition: all 0.3s ease;
+      background: #fff;
+      position: relative;
+    }
+
+    .custom-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .custom-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: all 0.5s ease;
+    }
+
+    .custom-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .custom-card .card-header {
+      background: linear-gradient(45deg, #ffc107, #ff9800);
+      color: #fff;
+      font-size: 0.9rem;
+      padding: 8px 15px;
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      border-radius: 25px;
+      z-index: 1;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .custom-card .card-body {
+      padding: 20px;
+      background: #fff;
+    }
+
+    .custom-card .card-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #1a237e;
+    }
+
+    .custom-card .card-text {
+      font-size: 1rem;
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .custom-card .price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #28a745;
+    }
+
+    .custom-card .details ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .custom-card .details ul li {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+    }
+
+    .custom-card .details ul li i {
+      color: #1a237e;
+      margin-right: 10px;
+      font-size: 1rem;
+    }
+
+    .btn-book-now {
+      background: linear-gradient(45deg, #1a237e, #0d47a1);
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-book-now:hover {
+      background: linear-gradient(45deg, #0d47a1, #1a237e);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+    .custom-card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+    .custom-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: all 0.3s ease;
+    }
+    .custom-card:hover img {
+      transform: scale(1.1);
+      filter: brightness(1.1);
+    }
+    .custom-card .card-header {
+      background-color: #ffc107;
+      color: #fff;
+      font-size: 0.9rem;
+      padding: 5px 10px;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      border-radius: 5px;
+      z-index: 1;
+    }
+    .custom-card .card-body {
+      padding: 15px;
+    }
+    .custom-card .card-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .custom-card .card-text {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 15px;
+    }
+    .custom-card .price {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #28a745;
+    }
+    .custom-card .details ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .custom-card .details ul li {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 5px;
+    }
+    .images-container {
+      overflow: hidden;
+    }
+    .images-container img {
+      transition: all 0.3s ease;
+    }
+    .custom-card:hover .images-container img {
+      transform: scale(1.1);
+      filter: brightness(1.1);
+    }
+    .navbar .nav-link:hover span {
+      width: 100%;
+    }
+    
+    .navbar .nav-link {
+      transition: color 0.3s;
+    }
+    
+    .navbar .nav-link:hover {
+      color: #ffd700 !important;
+    }
+    
+    .navbar-brand {
+      transition: transform 0.3s;
+    }
+    
+    .navbar-brand:hover {
+      transform: scale(1.05);
+    }
+    
+    @media (max-width: 991px) {
+      .navbar-collapse {
+        background: rgba(26, 35, 126, 0.95);
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 10px;
+      }
+    }
+    
+    /* Improve Dropdown Menus */
+    .form-select {
+      border-radius: 25px;
+      padding: 12px 25px;
+      border: 2px solid rgba(255, 215, 0, 0.3);
+      background: rgba(255, 255, 255, 0.95);
+      font-weight: 500;
+      color: #1a237e;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%231a237e' d='M6 8.825L1.175 4 2.238 2.938 6 6.7l3.763-3.762L10.825 4z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 12px;
+    }
+
+    .form-select:hover {
+      border-color: #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .form-select:focus {
+      border-color: #ffd700;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+      outline: none;
+    }
+
+    .form-select option {
+      padding: 12px;
+      background: white;
+      color: #1a237e;
+      font-weight: 500;
+    }
+
+    .form-select option:hover {
+      background-color: rgba(255, 215, 0, 0.1);
+    }
+
+    /* Improve Scrolling Effects */
+    .scroll-indicator {
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-20px);
+      }
+      60% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* Improve Button Effects */
+    .btn {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:hover::after {
+      width: 300%;
+      height: 300%;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    
+    .col-md-4 {
+      display: flex;
+    }
+    
+    .custom-card {
+      width: 100%;
+      margin-bottom: 30px;
+      display: none; /* Make all cards hidden by default */
+    }
+    
+    .custom-card.show {
+      display: block; /* Show only the cards that match the filter */
+      animation: fadeIn 0.5s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Animated Logo Effect */
+    .navbar-brand {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .navbar-brand::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 215, 0, 0) 0%,
+        rgba(255, 215, 0, 0.1) 50%,
+        rgba(255, 215, 0, 0) 100%
+      );
+      transform: rotate(45deg);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) rotate(45deg); }
+    }
+
+    /* Improve Image Effects in Cards */
+    .custom-card .image-container {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .custom-card .image-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        to bottom,
+        rgba(26, 35, 126, 0) 0%,
+        rgba(26, 35, 126, 0.8) 100%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .custom-card:hover .image-overlay {
+      opacity: 1;
+    }
+
+    /* Improve Booking Buttons */
+    .book-button {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      background: linear-gradient(45deg, #1a237e, #0d47a1);
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .book-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+      );
+      transition: 0.5s;
+    }
+
+    .book-button:hover::before {
+      left: 100%;
+    }
+
+    /* Improve Navigation Links */
+    .nav-link {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #ffd700;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Improve Smooth Scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Improve Texts */
+    .section-title {
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(45deg, #ffd700, #ff9800);
+      transition: width 0.3s ease;
+    }
+
+    .section-title:hover::after {
+      width: 100%;
+    }
+
+    /* Improve Icons */
+    .feature-icon {
+      transition: all 0.3s ease;
+    }
+
+    .feature-icon:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+    /* Improve Navigation Bar on Scroll */
+    .navbar {
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(26, 35, 126, 0.95) !important;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Improve Feature Card Images */
+    .feature-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      background: white;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, rgba(26,35,126,0.05), rgba(13,71,161,0.05));
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-card:hover::before {
+      transform: translateY(0);
+    }
+
+    /* Improve Contact Buttons */
+    .contact-button {
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .contact-button::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+      z-index: -1;
+    }
+
+    .contact-button:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Improve Statistics */
+    .stats-number {
+      display: inline-block;
+      font-weight: bold;
+      color: #1a237e;
+      transition: all 0.3s ease;
+    }
+
+    .stats-number:hover {
+      transform: scale(1.1);
+      color: #ffd700;
+    }
+
+    /* Improve Main Sections */
+    .main-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .main-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top right, rgba(255,215,0,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Improve Animated Icons */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .floating-icon {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Improve Backgrounds */
+    .gradient-bg {
+      background: linear-gradient(120deg, #1a237e, #0d47a1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gradient-bg::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+
+    /* Improve Animated Texts */
+    .animated-text {
+      background: linear-gradient(45deg, #1a237e, #0d47a1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% 200%;
+      animation: gradient 3s ease infinite;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .btn-main {
+      background: linear-gradient(45deg, var(--secondary-color), #FFD700);
+      color: var(--dark-color);
+    }
+
+    .price-tag {
+      background: linear-gradient(45deg, var(--primary-color), var(--dark-color)) !important;
+    }
+
+    .badge {
+      background: linear-gradient(45deg, var(--secondary-color), var(--accent-color)) !important;
+    }
+
+    .card {
+      background: var(--bg-light);
+    }
+
+    .card-title {
+      color: var(--primary-color) !important;
+    }
+
+    .section-title {
+      color: var(--primary-color);
+    }
+
+    .feature-icon {
+      background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    }
+
+    /* Update Button Colors */
+    .btn-primary {
+      background: linear-gradient(45deg, var(--primary-color), var(--accent-color)) !important;
+      color: white !important;
+    }
+
+    /* Update Text Colors */
+    h1, h2, h3, h4, h5 {
+      color: var(--primary-color);
+    }
+
+    /* Update Link Color */
+    .nav-link {
+      color: var(--bg-light) !important;
+    }
+
+    .nav-link:hover {
+      color: var(--secondary-color) !important;
+    }
+
+    /* Update Section Backgrounds */
+    section {
+      background: linear-gradient(135deg, var(--bg-light) 0%, #ffffff 100%);
+    }
+    :root {
+      --primary-color: #2C3E50;     /* كحلي داكن */
+      --secondary-color: #FFD700;   /* ذهبي لامع */
+      --accent-color: #1E4F78;     /* أزرق ملكي */
+      --bg-light: #F5F5F5;         /* أبيض مائل للرمادي */
+      --dark-color: #1B2631;       /* كحلي غامق */
+      --gold-gradient: linear-gradient(45deg, #FFD700, #FDB931);
+    }
+
+    .navbar {
+      background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+    }
+
+    .btn-main {
+      background: var(--gold-gradient);
+      color: var(--primary-color);
+      font-weight: bold;
+    }
+
+    .price-tag {
+      background: var(--gold-gradient) !important;
+      color: var(--primary-color) !important;
+      font-weight: bold !important;
+    }
+
+    .badge {
+      background: var(--gold-gradient) !important;
+      color: var(--primary-color) !important;
+    }
+
+    .card {
+      background: var(--bg-light);
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: var(--secondary-color);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+    }
+
+    .card-title {
+      color: var(--primary-color) !important;
+    }
+
+    .section-title {
+      color: var(--primary-color);
+    }
+
+    /* تحديث ألوان الأزرار */
+    .btn-primary {
+      background: var(--gold-gradient) !important;
+      color: var(--primary-color) !important;
+      font-weight: bold !important;
+      border: none !important;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+    }
+
+    /* تحديث ألوان النصوص */
+    h1, h2, h3, h4, h5 {
+      color: var(--primary-color);
+    }
+
+    /* تحديث القائمة العلوية */
+    .navbar-brand {
+      color: var(--secondary-color) !important;
+    }
+
+    .nav-link {
+      color: var(--secondary-color) !important;
+    }
+
+    .nav-link:hover {
+      color: #FDB931 !important;
+    }
+
+    /* تحديث خلفية الأقسام */
+    section {
+      background: linear-gradient(135deg, var(--bg-light) 0%, #ffffff 100%);
+    }
+
+    /* تحسين الإحصائيات */
+    .stats-container {
+      background: linear-gradient(45deg, var(--primary-color), var(--accent-color)) !important;
+    }
+
+    .stats-container i {
+      color: var(--secondary-color) !important;
+    }
+
+    /* تحسين الأيقونات */
+    .feature-icon {
+      color: var(--secondary-color);
+      background: var(--primary-color);
+      border-radius: 50%;
+      padding: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .feature-icon:hover {
+      background: var(--gold-gradient);
+      color: var(--primary-color);
+    }
+
+    /* تحسين التذييل */
+    footer {
+      background: linear-gradient(45deg, var(--primary-color), var(--dark-color));
+    }
+
+    footer a {
+      color: var(--secondary-color) !important;
+    }
+
+    footer a:hover {
+      color: #FDB931 !important;
+    }
+  </style>
+  <script>
+    // Disable Auto Scroll Restoration
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'auto';
+    }
+
+    // Save Scroll Position Before Page Reload
+    window.addEventListener('beforeunload', function() {
+      var scrollPos = window.scrollY;
+      sessionStorage.setItem('scrollPos', scrollPos);
+    });
+
+    // Restore Scroll Position After Page Load
+    window.addEventListener('DOMContentLoaded', function() {
+      if (sessionStorage.getItem('scrollPos') !== null) {
+        var scrollPos = parseInt(sessionStorage.getItem('scrollPos'));
+        requestAnimationFrame(function() {
+          window.scrollTo(0, scrollPos);
+        });
+      }
+    });
+  </script>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top" style="background: linear-gradient(135deg, var(--primary-color), var(--dark-color)); padding: 15px 0; box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#" style="color: white; font-size: 1.6rem;">
+        <i class="fas fa-pyramid me-2" style="font-size: 2rem; color: #D4AF37;"></i>
+        <span style="font-weight: 600; letter-spacing: 1px;">Luxor Beyond</span>
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+              style="border: none; padding: 0;">
+        <i class="fas fa-bars" style="color: white; font-size: 1.5rem;"></i>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#" style="color: white; font-size: 1.1rem; margin: 0 15px; position: relative; padding: 5px 0;">
+              <i class="fas fa-home me-1"></i> Home
+              <span style="position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background-color: #D4AF37; transition: width 0.3s;"></span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about" style="color: white; font-size: 1.1rem; margin: 0 15px; position: relative; padding: 5px 0;">
+              <i class="fas fa-info-circle me-1"></i> About Us
+              <span style="position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background-color: #D4AF37; transition: width 0.3s;"></span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#trips" style="color: white; font-size: 1.1rem; margin: 0 15px; position: relative; padding: 5px 0;">
+              <i class="fas fa-route me-1"></i> Tours
+              <span style="position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background-color: #D4AF37; transition: width 0.3s;"></span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact" style="color: white; font-size: 1.1rem; margin: 0 15px; position: relative; padding: 5px 0;">
+              <i class="fas fa-envelope me-1"></i> Contact
+              <span style="position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background-color: #D4AF37; transition: width 0.3s;"></span>
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-section" style="
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.8)), url('./images/logo4.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;">
+    
+    <!-- Animated Background Overlay -->
+    <div class="overlay" style="
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, rgba(26, 35, 126, 0.3), rgba(13, 71, 161, 0.3));
+        z-index: 1;">
+    </div>
+
+    <div class="container text-center" style="position: relative; z-index: 2;">
+        <!-- Logo Container with Glow Effect -->
+        <div class="logo-container animate__animated animate__fadeIn" style="
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;">
+            <div class="logo-glow" style="
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 220px;
+                height: 220px;
+                background: radial-gradient(circle, rgba(255, 215, 0, 0.2), transparent 70%);
+                animation: pulse 2s infinite;">
+            </div>
+            <img src="./images/logo4.jpg" alt="Luxor Beyond Logo" style="
+                width: 200px;
+                height: 200px;
+                border-radius: 50%;
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+                border: 4px solid rgba(255, 215, 0, 0.5);
+                position: relative;
+                z-index: 2;">
+        </div>
+        
+        <!--  Name with Modern Typography -->
+        <h1 class="animate__animated animate__fadeInDown" style="
+            color: #fff;
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #fff, var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;">
+            Luxor Beyond 
+        </h1>
+        
+        <!-- Tagline with Elegant Style -->
+        <p class="animate__animated animate__fadeInUp" style="
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">
+            Discover the Magic of Ancient Egypt
+        </p>
+        
+        <!-- Modern Buttons with Hover Effects -->
+        <div class="hero-buttons animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+            <a href="#trips" class="btn btn-primary btn-lg mx-2" style="
+                background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+                border: none;
+                color: white;
+                padding: 15px 40px;
+                font-size: 1.2rem;
+                border-radius: 50px;
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+                transition: all 0.3s ease;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 1px;">
+                Explore Tours
+            </a>
+            <a href="#contact" class="btn btn-outline-light btn-lg mx-2" style="
+                padding: 15px 40px;
+                font-size: 1.2rem;
+                border-radius: 50px;
+                transition: all 0.3s ease;
+                border-width: 2px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 1px;">
+                Contact Us
+            </a>
+        </div>
+    </div>
+
+    <style>
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.3; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+        }
+        
+        .hero-buttons a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        .btn-outline-light:hover {
+            background: rgba(255, 255, 255, 0.1) !important;
+        }
+    </style>
+  </header>
+
+  <section class="intro-section py-5" style="background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('C:/Users/denis/OneDrive/Рабочий стол/luxor-tourism/logo4.jpg'); background-size: cover; background-attachment: fixed;">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-10 text-center">
+          <h2 class="mb-4 animate__animated animate__fadeInDown" style="color: #0066cc; font-size: 2.5rem; font-weight: bold;">
+            Welcome to  Luxor Beyond 
+          </h2>
+          <p class="lead mb-4 animate__animated animate__fadeIn" style="color: #333; font-size: 1.2rem; line-height: 1.8;">
+            Your gateway to experiencing the magnificent wonders of Ancient Egypt. We specialize in crafting unforgettable journeys through Luxor, Aswan, and beyond.
+          </p>
+          <div class="row g-4 mt-3">
+            <div class="col-md-4 animate__animated animate__fadeInUp" style="animation-delay: 0.2s">
+              <div class="service-card p-4" style="background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                <i class="fas fa-landmark mb-3" style="color: #0066cc; font-size: 2.5rem;"></i>
+                <h4 style="color: #0066cc; font-size: 1.3rem;">Expert Guided Tours</h4>
+                <p style="color: #666;">Professional guides with deep knowledge of Egyptian history and culture</p>
+              </div>
+            </div>
+            <div class="col-md-4 animate__animated animate__fadeInUp" style="animation-delay: 0.4s">
+              <div class="service-card p-4" style="background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                <i class="fas fa-route mb-3" style="color: #0066cc; font-size: 2.5rem;"></i>
+                <h4 style="color: #0066cc; font-size: 1.3rem;">Customized Packages</h4>
+                <p style="color: #666;">Tailored travel experiences to match your interests and schedule</p>
+              </div>
+            </div>
+            <div class="col-md-4 animate__animated animate__fadeInUp" style="animation-delay: 0.6s">
+              <div class="service-card p-4" style="background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                <i class="fas fa-hotel mb-3" style="color: #0066cc; font-size: 2.5rem;"></i>
+                <h4 style="color: #0066cc; font-size: 1.3rem;">Complete Services</h4>
+                <p style="color: #666;">Transportation, accommodations, and tour arrangements all in one place</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-5 animate__animated animate__fadeInUp" style="animation-delay: 0.8s">
+            <p class="text-muted" style="font-size: 1.1rem;">
+              Trusted by thousands of travelers | Top-rated tour  in Luxor
+            </p>
+            <a href="#trips" class="btn btn-primary btn-lg mt-3" style="background: #0066cc; border: none; padding: 12px 30px; font-size: 1.1rem; border-radius: 30px; box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);">
+              Explore Our Tours
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="py-5" style="background: linear-gradient(45deg, #f8f9fa, #e9ecef);">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-10">
+          <div class="text-center mb-5">
+            <h2 class="mb-4 animate__animated animate__fadeInDown" style="color: #1a237e; font-size: 2.5rem; font-weight: bold;">
+              About  Luxor Beyond 
+            </h2>
+            <div class="divider" style="width: 80px; height: 4px; background: #D4AF37; margin: 0 auto 30px;"></div>
+          </div>
+          
+          <div class="row g-4">
+            <div class="col-md-6 animate__animated animate__fadeInLeft">
+              <div class="about-card p-4" style="background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                <h3 style="color: #0d47a1; margin-bottom: 20px;">
+                  <i class="fas fa-building me-2"></i>Who We Are
+                </h3>
+                <p style="color: #555; line-height: 1.8;">
+                   Luxor Beyond  is a leading tour operator in Egypt, specializing in cultural and historical tours. With over 15 years of experience, we've been providing exceptional travel experiences to visitors from around the world.
+                </p>
+              </div>
+            </div>
+            
+            <div class="col-md-6 animate__animated animate__fadeInRight">
+              <div class="about-card p-4" style="background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                <h3 style="color: #0d47a1; margin-bottom: 20px;">
+                  <i class="fas fa-star me-2"></i>Our Mission
+                </h3>
+                <p style="color: #555; line-height: 1.8;">
+                  Our mission is to showcase the rich heritage of Egypt while providing safe, comfortable, and memorable travel experiences. We strive to exceed our clients' expectations through personalized service and attention to detail.
+                </p>
+              </div>
+            </div>
+            
+            <div class="col-md-12 animate__animated animate__fadeInUp">
+              <div class="about-card p-4 mt-4" style="background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                <h3 style="color: #0d47a1; margin-bottom: 20px;">
+                  <i class="fas fa-check-circle me-2"></i>Why Choose Us
+                </h3>
+                <div class="row g-4">
+                  <div class="col-md-4">
+                    <div class="feature">
+                      <i class="fas fa-users mb-3" style="color: #D4AF37; font-size: 2rem;"></i>
+                      <h4 style="color: #0d47a1; font-size: 1.2rem;">Expert Guides</h4>
+                      <p style="color: #555;">Professional, knowledgeable, and multilingual tour guides</p>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="feature">
+                      <i class="fas fa-shield-alt mb-3" style="color: #D4AF37; font-size: 2rem;"></i>
+                      <h4 style="color: #0d47a1; font-size: 1.2rem;">Safety First</h4>
+                      <p style="color: #555;">Your safety and comfort are our top priorities</p>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="feature">
+                      <i class="fas fa-hand-holding-usd mb-3" style="color: #D4AF37; font-size: 2rem;"></i>
+                      <h4 style="color: #0d47a1; font-size: 1.2rem;">Best Value</h4>
+                      <p style="color: #555;">Competitive prices without compromising quality</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="text-center mt-5 animate__animated animate__fadeInUp">
+            <div class="stats-container p-4" style="background: linear-gradient(45deg, var(--primary-color), var(--accent-color)); border-radius: 15px; color: white;">
+              <div class="row g-4">
+                <div class="col-md-3">
+                  <div class="stat">
+                    <i class="fas fa-smile-beam mb-2" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                    <h4>5000+</h4>
+                    <p>Happy Clients</p>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="stat">
+                    <i class="fas fa-route mb-2" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                    <h4>1000+</h4>
+                    <p>Tours Completed</p>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="stat">
+                    <i class="fas fa-certificate mb-2" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                    <h4>15+</h4>
+                    <p>Years Experience</p>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="stat">
+                    <i class="fas fa-award mb-2" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                    <h4>50+</h4>
+                    <p>Awards Won</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add New Section for Included and Excluded Information -->
+  <section class="py-5" style="background: linear-gradient(45deg, #f8f9fa, #e9ecef);">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-10">
+          <div class="text-center mb-5">
+            <h2 class="mb-4 animate__animated animate__fadeInDown" style="color: #00796B; font-size: 2.5rem; font-weight: bold;">
+              Tour Information
+            </h2>
+            <div class="divider" style="width: 80px; height: 4px; background: #D4AF37; margin: 0 auto 30px;"></div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 animate__animated animate__fadeInLeft">
+              <div class="info-card p-4" style="background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                <h3 class="text-center mb-4" style="color: #28a745;">
+                  <i class="fas fa-check-circle me-2"></i>Included in All Tours
+                </h3>
+                <ul class="list-unstyled" style="font-size: 1.1rem;">
+                  <li class="mb-3">
+                    <i class="fas fa-check me-2" style="color: #28a745;"></i>
+                    <strong>Transportation:</strong> A.C Car - VAN - bus
+                  </li>
+                  <li class="mb-3">
+                    <i class="fas fa-check me-2" style="color: #28a745;"></i>
+                    <strong>Guide:</strong> Professional Egyptologist Tour guide
+                  </li>
+                  <li class="mb-3">
+                    <i class="fas fa-check me-2" style="color: #28a745;"></i>
+                    <strong>Refreshments:</strong> Bottle of water
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-md-6 animate__animated animate__fadeInRight">
+              <div class="info-card p-4" style="background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                <h3 class="text-center mb-4" style="color: #dc3545;">
+                  <i class="fas fa-times-circle me-2"></i>Not Included
+                </h3>
+                <ul class="list-unstyled" style="font-size: 1.1rem;">
+                  <li class="mb-3">
+                    <i class="fas fa-times me-2" style="color: #dc3545;"></i>
+                    <strong>Tickets:</strong> Entrance Tickets to sites
+                  </li>
+                  <li class="mb-3">
+                    <i class="fas fa-times me-2" style="color: #dc3545;"></i>
+                    <strong>Food:</strong> Meals and beverages
+                  </li>
+                  <li class="mb-3">
+                    <i class="fas fa-times me-2" style="color: #dc3545;"></i>
+                    <strong>Gratuities:</strong> Tipping for guides and drivers
+                  </li>
+                  <li class="mb-3">
+                    <i class="fas fa-times me-2" style="color: #dc3545;"></i>
+                    <strong>Additional:</strong> Extra Transfers
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-4 animate__animated animate__fadeInUp">
+            <p class="text-muted" style="font-size: 1.1rem;">
+              * These conditions apply to all our tours unless otherwise specified
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="filter-section py-4" style="background: linear-gradient(45deg, var(--primary-color), var(--accent-color)); margin-bottom: 30px;">
+    <div class="container">
+      <h3 class="text-center mb-4" style="color: var(--secondary-color); font-weight: 600;">Filter Tours</h3>
+      <div class="row g-3 justify-content-center">
+        <div class="col-md-3">
+          <select class="form-select custom-select" id="priceFilter" onchange="filterTours()" style="
+            border-radius: 25px;
+            padding: 12px 25px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            background: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            color: #1a237e;
+            cursor: pointer;
+            transition: all 0.3s ease;">
+            <option value="">Price Range</option>
+            <option value="0-50">$0 - $50</option>
+            <option value="51-100">$51 - $100</option>
+            <option value="101+">$101+</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select custom-select" id="locationFilter" onchange="filterTours()" style="
+            border-radius: 25px;
+            padding: 12px 25px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            background: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            color: #1a237e;
+            cursor: pointer;
+            transition: all 0.3s ease;">
+            <option value="">Location</option>
+            <option value="luxor">Luxor</option>
+            <option value="aswan">Aswan</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select custom-select" id="typeFilter" onchange="filterTours()" style="
+            border-radius: 25px;
+            padding: 12px 25px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            background: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            color: #1a237e;
+            cursor: pointer;
+            transition: all 0.3s ease;">
+            <option value="">Tour Type</option>
+            <option value="temples">Temples</option>
+            <option value="museums">Museums</option>
+            <option value="nile">Nile Cruises</option>
+          </select>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <button onclick="resetFilters()" class="btn btn-outline-light" style="
+          border-radius: 25px;
+          padding: 8px 25px;
+          border: 2px solid var(--secondary-color);
+          color: var(--secondary-color);
+          font-weight: 500;
+          transition: all 0.3s ease;">
+          <i class="fas fa-redo-alt me-2"></i>Reset Filters
+        </button>
+      </div>
+    </div>
+    <style>
+      .custom-select:hover {
+        border-color: var(--secondary-color);
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+      }
+      .custom-select:focus {
+        border-color: var(--secondary-color);
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        outline: none;
+      }
+    </style>
+  </div>
+
+  <script>
+    function resetFilters() {
+      document.getElementById('priceFilter').value = '';
+      document.getElementById('locationFilter').value = '';
+      document.getElementById('typeFilter').value = '';
+      filterTours();
+    }
+    
+    function filterTours() {
+      const priceRange = document.getElementById('priceFilter').value;
+      const location = document.getElementById('locationFilter').value;
+      const tourType = document.getElementById('typeFilter').value;
+      
+      const tourCards = document.querySelectorAll('.custom-card');
+      
+      let visibleCards = 0;
+      
+      tourCards.forEach(card => {
+        card.style.display = 'none';
+        let showCard = true;
+        
+        const price = parseFloat(card.querySelector('.price').textContent.replace('$', ''));
+        const cardTitle = card.querySelector('.card-title').textContent.toLowerCase();
+        const cardText = card.querySelector('.card-text').textContent.toLowerCase();
+        
+        if (priceRange) {
+          const [min, max] = priceRange.split('-').map(num => parseInt(num));
+          if (max) {
+            showCard = showCard && (price >= min && price <= max);
+          } else {
+            showCard = showCard && (price >= min);
+          }
+        }
+        
+        if (location) {
+          showCard = showCard && (
+            cardTitle.includes(location.toLowerCase()) || 
+            cardText.includes(location.toLowerCase())
+          );
+        }
+        
+        if (tourType) {
+          switch(tourType) {
+            case 'temples':
+              showCard = showCard && (
+                cardTitle.includes('temple') || 
+                cardText.includes('temple')
+              );
+              break;
+            case 'museums':
+              showCard = showCard && (
+                cardTitle.includes('museum') || 
+                cardText.includes('museum')
+              );
+              break;
+            case 'nile':
+              showCard = showCard && (
+                cardTitle.includes('nile') || 
+                cardText.includes('nile') ||
+                cardTitle.includes('felucca') || 
+                cardText.includes('felucca')
+              );
+              break;
+          }
+        }
+        
+        if (showCard) {
+          card.style.display = 'block';
+          visibleCards++;
+        }
+      });
+      
+      // Display message if no results found
+      const noResultsMessage = document.getElementById('noResultsMessage');
+      if (visibleCards === 0) {
+        if (!noResultsMessage) {
+          const message = document.createElement('div');
+          message.id = 'noResultsMessage';
+          message.className = 'text-center my-5';
+          message.innerHTML = `
+            <h3 style="color: var(--primary-color);">No tours found</h3>
+            <p class="text-muted">Try different filter options</p>
+          `;
+          document.querySelector('.row').appendChild(message);
+        }
+      } else if (noResultsMessage) {
+        noResultsMessage.remove();
+      }
+    }
+    
+    // Run filter on page load
+    window.addEventListener('load', () => {
+      filterTours();
+    });
+  </script>
+
+  <section id="trips" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center mb-4 animate__animated animate__fadeInDown">Tour Packages</h2>
+      <div class="row">
+        <!-- Trip Cards -->
+        <div class="col-md-4">
+          <div class="custom-card">
+            <div class="images-container" style="display: flex; gap: 10px;">
+              <img src="./images\dendra.jpg" alt="Dendera" style="width: 50%;">
+              <img src="./images\ابيدوس.jpg" alt="Abydus" style="width: 50%;">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Dendera & Abydus</h5>
+              <p class="card-text">📍 Sacred temples in Dendera and Abydus</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$70</span>
+                <span class="price">$55</span>
+              </div>
+              <a href="dendera-abydos.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="custom-card">
+            <img src="./images\اسنا.jpg" alt="Luxor Esna Visit">
+            <div class="card-body">
+              <h5 class="card-title">Luxor Esna Visit</h5>
+              <p class="card-text">📍 Explore Esna, near Luxor</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$50</span>
+                <span class="price">$35</span>
+              </div>
+              <a href="esna-visit.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <div class="images-container" style="display: flex; gap: 10px;">
+              <img src="./images\ادفو.jpg" alt="Edfu" style="width: 50%;">
+              <img src="./images\كومومبو.jpg" alt="Komombo" style="width: 50%;">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Luxor Edfu Komombo</h5>
+              <p class="card-text">📍 Visit the temples of Edfu and Kom Ombo</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$80</span>
+                <span class="price">$65</span>
+              </div>
+              <a href="edfu-komombo.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <img src="./images\nubian-village-hotel.jpg" alt="Nubian Village">
+            <div class="card-body">
+              <h5 class="card-title">Nubian Village</h5>
+              <p class="card-text">📍 Explore the vibrant Nubian Village</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$50</span>
+                <span class="price">$35</span>
+              </div>
+              <a href="nubian-village.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <img src="./images\Felucca Sunset.jpg" alt="Felucca Sunset">
+            <div class="card-body">
+              <h5 class="card-title">Felucca Sunset</h5>
+              <p class="card-text">📍 Relax on the Nile River during sunset</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$40</span>
+                <span class="price">$20</span>
+              </div>
+              <a href="felucca-sunset.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <img src="./images\kalabsha.jpg" alt="Kalabsha Temple">
+            <div class="card-body">
+              <h5 class="card-title">Kalabsha Temple</h5>
+              <p class="card-text">📍 Discover the historic Kalabsha Temple</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$65</span>
+                <span class="price">$40</span>
+              </div>
+              <a href="kalabsha-temple.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <img src="./images\abu simbel.jpg" alt="Dendera & Abydus">
+            <div class="card-body">
+              <h5 class="card-title">Abu Simbel Group</h5>
+              <p class="card-text">📍 Explore the iconic Abu Simbel temples</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$70</span>
+                <span class="price">$50</span>
+              </div>
+              <a href="abu-simbel-group.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <img src="./images\ابو سمبل.jpg" alt="Abu Simbel Private">
+            <div class="card-body">
+              <h5 class="card-title">Abu Simbel Private</h5>
+              <p class="card-text">📍 Exclusive tour to Abu Simbel temples</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$125</span>
+                <span class="price">$100</span>
+              </div>
+              <a href="abu-simbel-private.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <div class="images-container" style="display: flex; gap: 10px;">
+              <img src="./images\السد العالى.jpg" alt="the High Dam" style="width: 50%;">
+              <img src="./images\Philae Temple.jpg" alt="Philae Temple" style="width: 50%;">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Aswan Visit: High Dam & Philae</h5>
+              <p class="card-text">📍 Visit the High Dam and Philae Temple</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$65</span>
+                <span class="price">$40</span>
+              </div>
+              <a href="aswan-dam-philae.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <img src="./images\City Tour Luxor.jpg" alt="City Tour Luxor">
+            <div class="card-body">
+              <h5 class="card-title">City Tour Luxor</h5>
+              <p class="card-text">📍 Explore Luxor city landmarks</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$30</span>
+                <span class="price">$15</span>
+              </div>
+              <a href="city-tour-luxor.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <img src="./images\البالون.jpg" alt="Hot Air Balloon">
+            <div class="card-body">
+              <h5 class="card-title">Hot Air Balloon</h5>
+              <p class="card-text">📍 Enjoy stunning aerial views of Luxor</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$80</span>
+                <span class="price">$65</span>
+              </div>
+              <a href="hot-air-balloon.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <img src="./images\train.jpg" alt="Transfer">
+            <div class="card-body">
+              <h5 class="card-title">Transfer from Aswan or Luxor train station to the hotel</h5>
+              <p class="card-text">📍 Convenient transfers from train stations to your hotel</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$25</span>
+                <span class="price">$10</span>
+              </div>
+              <a href="train-transfer.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <div class="images-container" style="display: flex; gap: 10px;">
+              <img src="./images\Luxor airport.jpg" alt="Luxor" style="width: 50%;">
+              <img src="./images\Aswan.jpg" alt="Aswan" style="width: 50%;">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Transfer Aswan or Luxor airport</h5>
+              <p class="card-text">📍  Smooth and reliable airport transfers</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$70</span>
+                <span class="price">$55</span>
+              </div>
+              <a href="airport-transfer.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <div class="images-container" style="display: flex; gap: 10px;">
+              <img src="./images\معبد فيله و السد العالى.jpg" alt="High Dam" style="width: 50%;">
+              <img src="./images\Unfinished Obelisk1.jpg" alt="obelisk" style="width: 50%;">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">High Dam, Philae Temple, and Unfinished Obelisk</h5>
+              <p class="card-text">📍 Discover Aswan's High Dam, Philae Temple, and the ancient obelisk</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$70</span>
+                <span class="price">$55</span>
+              </div>
+              <a href="high-dam-philae-obelisk.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <div class="images-container" style="display: flex; gap: 10px;">
+              <img src="./images\Nubian Museum.jpg" alt="Nubian Museum" style="width: 50%;">
+              <img src="./images\Obelisk.jpg" alt="obelisk" style="width: 50%;">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Nubian Museum and Obelisk</h5>
+              <p class="card-text">📍 Visit the Nubian Museum and the remarkable obelisk</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$50</span>
+                <span class="price">$35</span>
+              </div>
+              <a href="nubian-museum-obelisk.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <div class="images-container" style="display: flex; gap: 10px;">
+              <img src="./images\elkarnak.jpg" alt=" Karnak" style="width: 50%;">
+              <img src="./images\Luxor.jpg" alt="Luxor" style="width: 50%;">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">East Bank of Luxor: Karnak and Luxor Temples</h5>
+              <p class="card-text">📍 Marvel at the Karnak and Luxor temples on the East Bank</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$55</span>
+                <span class="price">$35</span>
+              </div>
+              <a href="east-bank-luxor.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <div class="images-container" style="display: flex; gap: 10px;">
+              <img src="./images\Kings.jpg" alt="Kings" style="width: 50%;">
+              <img src="./images\Hatshepsut Temple.jpg" alt="Hatshepsut Temple" style="width: 50%;">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">West Bank: Valley of the Kings, Hatshepsut Temple, Memnon Statues</h5>
+              <p class="card-text">📍 Discover the Valley of the Kings, Hatshepsut Temple, and Memnon Statues</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$55</span>
+                <span class="price">$40</span>
+              </div>
+              <a href="west-bank-kings.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <img src="./images\Habu Temple.jpg" alt="Habu Temple">
+            <div class="card-body">
+              <h5 class="card-title">West Bank: Valley of the Queens, Habu Temple, Workers Village</h5>
+              <p class="card-text">📍 Explore the Valley of the Queens, Habu Temple, and Workers Village</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$55</span>
+                <span class="price">$35</span>
+              </div>
+              <a href="west-bank-queens.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="custom-card">
+            <img src="./images\دندره2.jpg" alt="Dendera Temple">
+            <div class="card-body">
+              <h5 class="card-title">Dendera Temple</h5>
+              <p class="card-text">📍 Visit the stunning and historic Dendera Temple</p>
+              <ul>
+                <li>🕒 1 Day</li>
+                <li>👥 1-45 People</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted text-decoration-line-through">$60</span>
+                <span class="price">$45</span>
+              </div>
+              <a href="dendera-temple.html" class="btn btn-primary w-100 mt-3" style="
+                background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+                border: none;
+                padding: 10px;
+                border-radius: 25px;
+                transition: all 0.3s ease;">
+                <i class="fas fa-info-circle me-2"></i>View details
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Additional Cards Follow the Same Structure -->
+      </div>
+    </div>
+  </section>
+  
+
+  
+
+  <section id="contact" class="py-5" style="background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('./images/logo4.jpg'); background-size: cover; background-position: center; background-attachment: fixed;">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+          <h2 class="text-white mb-4 animate__animated animate__fadeInDown">Contact Us</h2>
+          <div class="divider" style="width: 80px; height: 4px; background: var(--secondary-color); margin: 0 auto 30px;"></div>
+          
+          <div class="row justify-content-center g-4">
+            <!-- WhatsApp Contact -->
+            <div class="col-md-6">
+              <div class="contact-card p-4" style="background: rgba(37, 211, 102, 0.1); border-radius: 15px; border: 2px solid #25D366;">
+                <i class="fab fa-whatsapp mb-3" style="font-size: 3rem; color: #25D366;"></i>
+                <h4 class="text-white mb-3">WhatsApp</h4>
+                <p class="text-white-50 mb-4">Quick response for tour inquiries</p>
+                <a href="https://wa.me/+201061430805" target="_blank" class="btn btn-lg w-100" style="
+                  background: #25D366;
+                  border: none;
+                  color: white;
+                  padding: 12px;
+                  border-radius: 25px;
+                  font-weight: 600;
+                  transition: all 0.3s ease;">
+                  <i class="fab fa-whatsapp me-2"></i>Chat Now
+                </a>
+              </div>
+            </div>
+
+            <!-- Email Contact -->
+            <div class="col-md-6">
+              <div class="contact-card p-4" style="background: rgba(255, 215, 0, 0.1); border-radius: 15px; border: 2px solid var(--secondary-color);">
+                <i class="fas fa-envelope mb-3" style="font-size: 3rem; color: var(--secondary-color);"></i>
+                <h4 class="text-white mb-3">Email</h4>
+                <p class="text-white-50 mb-4">Send us your detailed inquiries</p>
+                <a href="mailto:luxorbeyond@gmail.com" class="btn btn-lg w-100" style="
+                  background: linear-gradient(45deg, var(--secondary-color), #ffeb3b);
+                  border: none;
+                  color: #000;
+                  padding: 12px;
+                  border-radius: 25px;
+                  font-weight: 600;
+                  transition: all 0.3s ease;">
+                  <i class="fas fa-envelope me-2"></i>Send Email
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Business Hours -->
+          <div class="mt-5 text-center">
+            <h4 class="text-white mb-3">Business Hours</h4>
+            <p class="text-white-50">
+              Available 24/7 for your inquiries<br>
+              Response time: Within 1 hour
+            </p>
+          </div>
+
+          <!-- Location -->
+          <div class="mt-4">
+            <p class="text-white-50">
+              <i class="fas fa-map-marker-alt me-2" style="color: var(--secondary-color);"></i>
+              Luxor, Egypt
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .contact-card {
+        transition: all 0.3s ease;
+      }
+      .contact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      }
+    </style>
+  </section>
+
+  
+
+  <footer class="text-center bg-primary text-white py-3">
+    <p>&copy; 2025  Luxor Beyond . All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // كود زر العودة للأعلى
+    const backToTopButton = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTopButton.style.display = 'block';
+      } else {
+        backToTopButton.style.display = 'none';
+      }
+    });
+
+    backToTopButton.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  </script>
+  <!-- إضافة زر العودة للأعلى -->
+  <button id="backToTop" class="btn btn-primary rounded-circle" style="
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: none;
+      width: 50px;
+      height: 50px;
+      z-index: 99;
+      border: none;
+      background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);">
+      <i class="fas fa-arrow-up"></i>
+  </button>
+</body>
+</html>

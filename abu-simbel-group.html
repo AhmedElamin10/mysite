@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abu Simbel Temples - Luxor Beyond</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #daa520;
+            --secondary-color: #b8860b;
+            --accent-color: #ffd700;
+            --text-color: #1a1a1a;
+            --light-bg: #fff9e6;
+            --header-overlay: rgba(26, 26, 26, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            line-height: 1.8;
+            background-color: var(--light-bg);
+        }
+
+        .tour-header {
+            height: 70vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .tour-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(var(--header-overlay), rgba(0,0,0,0.8));
+            z-index: 1;
+        }
+
+        .tour-header .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .tour-header h1 {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .tour-header p {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            font-size: 1.25rem;
+        }
+
+        .section-title {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            background: #fff;
+            overflow: hidden;
+            border-bottom: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-bottom: 4px solid var(--accent-color);
+            box-shadow: 0 12px 40px rgba(218,165,32,0.2);
+        }
+
+        .feature-card .card-body {
+            padding: 2rem;
+        }
+
+        .gallery-img {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-img:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .contact-info {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .contact-info .feature-card {
+            background: linear-gradient(135deg, #daa520, #ffd700);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            color: #1a1a1a;
+        }
+
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .contact-info .btn {
+            background: rgba(255,255,255,0.95);
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            background: #fff;
+        }
+
+        .list-unstyled li {
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .list-unstyled li:hover {
+            transform: translateX(5px);
+        }
+
+        .text-success {
+            color: var(--primary-color) !important;
+        }
+
+        .text-warning {
+            color: var(--accent-color) !important;
+        }
+
+        .text-info {
+            color: var(--secondary-color) !important;
+        }
+
+        @media (max-width: 768px) {
+            .tour-header {
+                height: 50vh;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .feature-card .card-body {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="tour-header" style="background-image: url('./images/Abu Simbel.jpg');">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center">
+                    <h1 class="text-white display-4 mb-4" data-aos="fade-up">Abu Simbel Temples</h1>
+                    <p class="text-white lead mb-0" data-aos="fade-up" data-aos-delay="100">
+                        Experience the grandeur of Ramesses II's masterpiece
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Tour Description -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Tour Description</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <div class="mb-4">
+                                    <h5 class="text-primary mb-3">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        Overview
+                                    </h5>
+                                    <p>Embark on an unforgettable journey to Abu Simbel, one of ancient Egypt's most awe-inspiring monuments. These magnificent temples, carved into the mountainside during the reign of Ramesses II, stand as a testament to ancient Egyptian architecture and engineering brilliance.</p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <h5 class="text-primary mb-3">
+                                        <i class="fas fa-clock me-2"></i>
+                                        Tour Duration
+                                    </h5>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2">
+                                            <i class="fas fa-check text-success me-2"></i>
+                                            Full Day Tour (10-12 hours)
+                                        </li>
+                                        <li class="mb-2">
+                                            <i class="fas fa-check text-success me-2"></i>
+                                            Early morning departure from Aswan
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="mb-4">
+                                    <h5 class="text-primary mb-3">
+                                        <i class="fas fa-list me-2"></i>
+                                        Tour Highlights
+                                    </h5>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <ul class="list-unstyled">
+                                                <li class="mb-2">
+                                                    <i class="fas fa-check text-success me-2"></i>
+                                                    Great Temple of Ramesses II
+                                                </li>
+                                                <li class="mb-2">
+                                                    <i class="fas fa-check text-success me-2"></i>
+                                                    Temple of Queen Nefertari
+                                                </li>
+                                                <li class="mb-2">
+                                                    <i class="fas fa-check text-success me-2"></i>
+                                                    Colossal rock-cut facades
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <ul class="list-unstyled">
+                                                <li class="mb-2">
+                                                    <i class="fas fa-check text-success me-2"></i>
+                                                    Ancient Egyptian art
+                                                </li>
+                                                <li class="mb-2">
+                                                    <i class="fas fa-check text-success me-2"></i>
+                                                    Historical battle scenes
+                                                </li>
+                                                <li class="mb-2">
+                                                    <i class="fas fa-check text-success me-2"></i>
+                                                    UNESCO World Heritage site
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>      
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Historical Timeline -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Historical Timeline</h2>
+                        <div class="timeline">
+                            <div class="feature-card mb-4">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="timeline-icon me-3">
+                                            <i class="fas fa-hammer text-primary fa-2x"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="text-primary mb-1">Construction Period</h5>
+                                            <span class="text-muted">1264-1244 BC</span>
+                                        </div>
+                                    </div>
+                                    <p class="mb-0">The temples were carved out of the mountainside during the reign of Pharaoh Ramesses II. The construction took about 20 years to complete, demonstrating the incredible architectural and engineering skills of ancient Egyptians.</p>
+                                </div>
+                            </div>
+
+                            <div class="feature-card mb-4">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="timeline-icon me-3">
+                                            <i class="fas fa-crown text-primary fa-2x"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="text-primary mb-1">Golden Age</h5>
+                                            <span class="text-muted">1244-30 BC</span>
+                                        </div>
+                                    </div>
+                                    <p class="mb-0">For over a millennium, the temples served as a symbol of royal power and religious devotion. The Great Temple was dedicated to the gods Amun, Ra-Horakhty, and Ptah, while the smaller temple honored Queen Nefertari and the goddess Hathor.</p>
+                                </div>
+                            </div>
+
+                            <div class="feature-card mb-4">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="timeline-icon me-3">
+                                            <i class="fas fa-water text-primary fa-2x"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="text-primary mb-1">The Great Rescue</h5>
+                                            <span class="text-muted">1964-1968</span>
+                                        </div>
+                                    </div>
+                                    <p class="mb-0">When the Aswan High Dam was built, the temples were threatened by the rising waters of Lake Nasser. In an unprecedented international effort led by UNESCO, the entire temple complex was carefully dismantled and relocated to higher ground.</p>
+                                </div>
+                            </div>
+
+                            <div class="feature-card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="timeline-icon me-3">
+                                            <i class="fas fa-university text-primary fa-2x"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="text-primary mb-1">Modern Era</h5>
+                                            <span class="text-muted">1968-Present</span>
+                                        </div>
+                                    </div>
+                                    <p class="mb-0">Today, Abu Simbel stands as a UNESCO World Heritage site, attracting visitors from around the globe. The temples continue to demonstrate their astronomical alignment twice a year, when the sun illuminates the inner sanctuary.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Temple Features -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Temple Features</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-landmark me-2"></i>
+                                            Great Temple
+                                        </h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Four colossal statues of Ramesses II
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Inner sanctuary with solar alignment
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Battle scenes and hieroglyphic inscriptions
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Hypostyle halls
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-monument me-2"></i>
+                                            Temple of Hathor
+                                        </h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Dedicated to Queen Nefertari
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Six colossal statues at entrance
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Beautiful wall reliefs
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Smaller but equally impressive design
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Photo Gallery -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Photo Gallery</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card gallery-img">
+                                    <img src="./images/Abu Simbel.jpg" alt="Abu Simbel Facade" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card gallery-img">
+                                    <img src="./images/Abu Simbel Interior.jpg" alt="Temple Interior" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card gallery-img">
+                                    <img src="./images/Hathor Temple.jpg" alt="Temple of Hathor" class="img-fluid">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Visitor Information</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-clock me-2"></i>
+                                            Opening Hours
+                                        </h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Summer (April to September): 5:00 AM - 6:00 PM
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Winter (October to March): 6:00 AM - 5:00 PM
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-info-circle text-primary me-2"></i>
+                                                Best time to visit: Early morning
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-ticket-alt me-2"></i>
+                                            Entrance Fees
+                                        </h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <i class="fas fa-user me-2 text-primary"></i>
+                                                Adult: 240 EGP
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-graduation-cap me-2 text-primary"></i>
+                                                Student: 120 EGP (with valid ID)
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-camera me-2 text-primary"></i>
+                                                Camera Fee: 300 EGP
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Tour Services -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Tour Services</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-bus text-primary fa-3x mb-3"></i>
+                                        <h5 class="text-primary mb-3">Transportation</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Luxury air-conditioned vehicle
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Hotel pickup & drop-off
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Professional driver
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-user-tie text-primary fa-3x mb-3"></i>
+                                        <h5 class="text-primary mb-3">Tour Guide</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Licensed Egyptologist
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Multiple languages
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Expert commentary
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-concierge-bell text-primary fa-3x mb-3"></i>
+                                        <h5 class="text-primary mb-3">Additional Services</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Bottled water
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Snack box (optional)
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-check text-success me-2"></i>
+                                                Wi-Fi in vehicle
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Location -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Location</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <div class="ratio ratio-16x9 mb-4">
+                                    <iframe 
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3644.8104717547313!2d31.6269994!3d22.3402!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x143aa988b126097f%3A0xa7d3cc6618f898d2!2sAbu%20Simbel%20Temples!5e0!3m2!1sen!2seg!4v1690144457705!5m2!1sen!2seg" 
+                                        style="border:0;" 
+                                        allowfullscreen="" 
+                                        loading="lazy" 
+                                        referrerpolicy="no-referrer-when-downgrade">
+                                    </iframe>
+                                </div>
+                                <div class="p-3">
+                                    <p class="mb-2">
+                                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                        Abu Simbel, Aswan Governorate, Egypt
+                                    </p>
+                                    <p class="mb-0">
+                                        <i class="fas fa-directions text-primary me-2"></i>
+                                        <a href="https://www.google.com/maps/place/%D9%85%D8%B9%D8%A7%D8%A8%D8%AF+%D8%A3%D8%A8%D9%88+%D8%B3%D9%85%D8%A8%D9%84%E2%80%AD/@22.3372319,31.6283739,806m/data=!3m2!1e3!4b1!4m6!3m5!1s0x143aa988b126055b:0xa7d3cc6618f898d2!8m2!3d22.3372319!4d31.625799!16zL20vMDF4am5r?entry=ttu&g_ep=EgoyMDI1MDExNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="text-decoration-none">
+                                            Get Directions
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Contact Information -->
+                    <div class="feature-card contact-info sticky-top" style="top: 2rem;">
+                        <div class="card shadow-lg border-0" style="background: #daa520;">
+                            <div class="card-body p-4">
+                                <h4 class="text-center mb-4" style="color: #fff; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">
+                                    <i class="fas fa-comments me-2"></i>Need Help?
+                                </h4>
+                                <div class="d-grid gap-3">
+                                    <a href="https://wa.me/+201061430805" class="btn btn-primary btn-lg" 
+                                       style="background: rgba(255,255,255,0.95); color: #daa520; font-weight: 600; padding: 15px 25px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fab fa-whatsapp me-2" style="font-size: 1.5rem;"></i>
+                                            <span style="font-size: 1.2rem;">Chat on WhatsApp</span>
+                                        </div>
+                                    </a>
+                                    <a href="mailto:luxorbeyond@gmail.com" class="btn position-relative overflow-hidden" 
+                                       style="background: rgba(255,255,255,0.2); color: white; font-weight: 500; padding: 15px 25px; border-radius: 50px; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fas fa-envelope me-2" style="font-size: 1.3rem;"></i>
+                                            <span style="font-size: 1.2rem;">Email Us</span>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="text-center mt-4" style="color: rgba(255,255,255,0.95); font-size: 0.95rem;">
+                                    <i class="fas fa-clock me-1"></i> Available 24/7
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+</body>
+</html>

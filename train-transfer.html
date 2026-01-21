@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer from Train Station to Hotel - Luxor Beyond</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #daa520;
+            --secondary-color: #b8860b;
+            --accent-color: #ffd700;
+            --text-color: #1a1a1a;
+            --light-bg: #fff9e6;
+            --header-overlay: rgba(26, 26, 26, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            line-height: 1.8;
+            background-color: var(--light-bg);
+        }
+
+        .tour-header {
+            height: 70vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .tour-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(var(--header-overlay), rgba(0,0,0,0.8));
+            z-index: 1;
+        }
+
+        .tour-header .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .tour-header h1 {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .tour-header p {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            font-size: 1.25rem;
+        }
+
+        .section-title {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            background: #fff;
+            overflow: hidden;
+            border-bottom: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-bottom: 4px solid var(--accent-color);
+            box-shadow: 0 12px 40px rgba(218,165,32,0.2);
+        }
+
+        .feature-card .card-body {
+            padding: 2rem;
+        }
+
+        .gallery-img {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-img:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .contact-info {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .contact-info .feature-card {
+            background: linear-gradient(135deg, #daa520, #ffd700);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            color: #1a1a1a;
+        }
+
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .contact-info .btn {
+            background: rgba(255,255,255,0.95);
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            background: #fff;
+        }
+
+        .list-unstyled li {
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .list-unstyled li:hover {
+            transform: translateX(5px);
+        }
+
+        .text-success {
+            color: var(--primary-color) !important;
+        }
+
+        .text-warning {
+            color: var(--accent-color) !important;
+        }
+
+        .text-info {
+            color: var(--secondary-color) !important;
+        }
+
+        @media (max-width: 768px) {
+            .tour-header {
+                height: 50vh;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .feature-card .card-body {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="tour-header" style="background-image: url('./images/train.jpg');">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center">
+                    <h1 class="text-white mb-4 animate__animated animate__fadeIn">
+                        Transfer from Train Station to Hotel
+                    </h1>
+                    <p class="text-white lead mb-4 animate__animated animate__fadeIn animate">
+                        Convenient transfers from train stations to your hotel
+                    </p>
+                    
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Experience Highlights -->
+                    <section class="mb-5">
+                        <h2 class="section-title">Experience Highlights</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-star me-2"></i>
+                                            Comfort & Convenience
+                                        </h5>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="mb-2">✓ Door-to-door service</li>
+                                            <li class="mb-2">✓ Air-conditioned vehicles</li>
+                                            <li class="mb-2">✓ Professional drivers</li>
+                                            <li>✓ Flexible pickup times</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-heart me-2"></i>
+                                            Personal Touch
+                                        </h5>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="mb-2">✓ Meet & greet service</li>
+                                            <li class="mb-2">✓ Luggage assistance</li>
+                                            <li class="mb-2">✓ Local insights</li>
+                                            <li>✓ Friendly service</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Transfer Features -->
+                    <section class="mb-5">
+                        <h2 class="section-title">Transfer Features</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <div class="text-primary mb-3">
+                                            <i class="fas fa-car fa-2x"></i>
+                                        </div>
+                                        <h5>Modern Fleet</h5>
+                                        <p class="mb-0">Well-maintained vehicles for a comfortable journey</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <div class="text-primary mb-3">
+                                            <i class="fas fa-map-marked-alt fa-2x"></i>
+                                        </div>
+                                        <h5>Direct Routes</h5>
+                                        <p class="mb-0">Efficient travel to your destination</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <div class="text-primary mb-3">
+                                            <i class="fas fa-user-tie fa-2x"></i>
+                                        </div>
+                                        <h5>Expert Drivers</h5>
+                                        <p class="mb-0">Professional and experienced chauffeurs</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Photo Gallery -->
+                    <section class="mb-5">
+                        <h2 class="section-title">Photo Gallery</h2>
+                        <div class="row g-4">        
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <img src="./images/محطة لقصر.jpg" alt="Luxor City" class="img-fluid rounded" style="height: 200px; width: 100%; object-fit: cover;">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <img src="./images/train.jpg" alt="Train Station" class="img-fluid rounded" style="height: 200px; width: 100%; object-fit: cover;">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <img src="./images/محطة ااسوان.jpg" alt="Aswan City" class="img-fluid rounded" style="height: 200px; width: 100%; object-fit: cover;">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Important Tips -->
+                    <section class="mb-5">
+                        <h2 class="section-title">Important Tips</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h5 class="text-primary">
+                                            <i class="fas fa-check-circle me-2"></i>
+                                            Do's
+                                        </h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">✓ Keep your hotel details ready</li>
+                                            <li class="mb-2">✓ Have your phone charged</li>
+                                            <li class="mb-2">✓ Be at the meeting point on time</li>
+                                            <li class="mb-2">✓ Keep your luggage organized</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5 class="text-primary">
+                                            <i class="fas fa-times-circle me-2"></i>
+                                            Don'ts
+                                        </h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">✗ Don't forget your booking details</li>
+                                            <li class="mb-2">✗ Don't leave luggage unattended</li>
+                                            <li class="mb-2">✗ Don't miss the pickup time</li>
+                                            <li class="mb-2">✗ Don't forget to confirm your hotel address</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Service Description -->
+                    <section class="mb-5">
+                        <h2 class="section-title">Service Description</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <p>Experience hassle-free transportation from Aswan or Luxor train stations directly to your hotel. Our professional drivers ensure a comfortable and safe journey, allowing you to start your Egyptian adventure stress-free.</p>
+                                <div class="row g-4 mt-3">
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-car-side text-primary fa-2x me-3"></i>
+                                            <div>
+                                                <h5 class="mb-1">Modern Vehicles</h5>
+                                                <p class="mb-0">Comfortable, air-conditioned cars</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-clock text-primary fa-2x me-3"></i>
+                                            <div>
+                                                <h5 class="mb-1">24/7 Service</h5>
+                                                <p class="mb-0">Available any time you need</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Service Features -->
+                    <section class="mb-5">
+                        <h2 class="section-title">Service Features</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-check-circle me-2"></i>
+                                            Included Services
+                                        </h5>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="mb-2">✓ Meet & Greet service</li>
+                                            <li class="mb-2">✓ Private transfer</li>
+                                            <li class="mb-2">✓ Professional driver</li>
+                                            <li>✓ All taxes & fees included</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-shield-alt me-2"></i>
+                                            Safety & Comfort
+                                        </h5>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="mb-2">✓ Licensed drivers</li>
+                                            <li class="mb-2">✓ Air-conditioned vehicles</li>
+                                            <li class="mb-2">✓ Insured transport</li>
+                                            <li>✓ Door-to-door service</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Location -->
+                    <section class="mb-5">
+                        <h2 class="section-title">Location</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-map-marker-alt me-2"></i>
+                                            Luxor Train Station
+                                        </h5>
+                                        <p class="mb-2">
+                                            <i class="fas fa-map text-primary me-2"></i>
+                                            Luxor, Egypt
+                                        </p>                                   
+                                        <p class="mb-0">
+                                            <i class="fas fa-directions text-primary me-2"></i>
+                                            <a href="https://www.google.com/maps/place/Luxor+Railway+Station/@25.6965585,32.6473009,785m/data=!3m2!1e3!4b1!4m6!3m5!1s0x144915cb89fb9127:0x54358ce1347fe896!8m2!3d25.6965585!4d32.644726!16s%2Fg%2F1219blf3?entry=ttu&g_ep=EgoyMDI1MDIwNS4xIKXMDSoASAFQAw%3D%3D" target="_blank" class="text-decoration-none">
+                                                Get Directions Luxor Train Station
+                                            </a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5 class="text-primary mb-3">
+                                            <i class="fas fa-map-marker-alt me-2"></i>
+                                            Aswan Train Station
+                                        </h5>
+                                        <p class="mb-2">
+                                            <i class="fas fa-map text-primary me-2"></i>
+                                            Aswan, Egypt
+                                        </p>           
+                                        <p class="mb-0">
+                                            <i class="fas fa-directions text-primary me-2"></i>
+                                            <a href="https://www.google.com/maps/place/%D9%85%D8%AD%D8%B7%D8%A9+%D9%82%D8%B7%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A3%D8%B3%D9%88%D8%A7%D9%86%E2%80%AD/@24.0998701,32.9048319,795m/data=!3m2!1e3!4b1!4m6!3m5!1s0x14367b3479f89fa7:0x31adfa4b860b7e9c!8m2!3d24.0998701!4d32.902257!16s%2Fg%2F1pwgthgdm?entry=ttu&g_ep=EgoyMDI1MDIwNS4xIKXMDSoASAFQAw%3D%3D" target="_blank" class="text-decoration-none">
+                                                Get Directions to Aswan Train Station
+                                            </a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Map -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="feature-card">
+                                    <div class="card-body p-0">
+                                        <div class="ratio ratio-16x9">
+                                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3644.8104717547313!2d32.644683084656606!3d25.696693848939642!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x144915d10a72e85b%3A0x95c3f24e652d07e9!2sKalabsha+Temple!5e0!3m2!1sen!2seg!4v1690144457705!5m2!1sen!2seg"  
+                                                style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Contact Information -->
+                    <div class="feature-card contact-info sticky-top" style="top: 2rem;">
+                        <div class="card shadow-lg border-0" style="background: #daa520;">
+                            <div class="card-body p-4">
+                                <h4 class="text-center mb-4" style="color: #fff; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">
+                                    <i class="fas fa-comments me-2"></i>Need Help?
+                                </h4>
+                                <div class="d-grid gap-3">
+                                    <a href="https://wa.me/+201061430805" class="btn btn-primary btn-lg" 
+                                       style="background: rgba(255,255,255,0.95); color: #daa520; font-weight: 600; padding: 20px 30px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fab fa-whatsapp me-2" style="font-size: 1.5rem;"></i>
+                                            <span style="font-size: 1.2rem;">Chat on WhatsApp</span>
+                                        </div>
+                                    </a>
+                                    <a href="mailto:luxorbeyond@gmail.com" class="btn" 
+                                       style="background: rgba(255,255,255,0.2); color: white; font-weight: 500; padding: 20px 30px; border-radius: 50px; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fas fa-envelope me-2" style="font-size: 1.3rem;"></i>
+                                            <span style="font-size: 1.2rem;">Email Us</span>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="text-center mt-4" style="color: rgba(255,255,255,0.95); font-size: 0.95rem;">
+                                    <i class="fas fa-clock me-1"></i> Available 24/7
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

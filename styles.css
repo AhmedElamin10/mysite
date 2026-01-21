@@ -1,0 +1,28 @@
+/* تأثير حركي للصور فقط */
+.custom-card img {
+  transition: all 0.3s ease;
+}
+
+.custom-card:hover img {
+  transform: scale(1.1);
+  filter: brightness(1.1);
+}
+
+/* للصور المزدوجة في images-container */
+.images-container {
+  overflow: hidden;
+}
+
+.images-container img {
+  transition: all 0.3s ease;
+}
+
+.custom-card:hover .images-container img {
+  transform: scale(1.1);
+  filter: brightness(1.1);
+}
+
+html {
+    scroll-behavior: auto;
+    overflow-behavior: auto;
+}

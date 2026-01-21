@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Details - Luxor Beyond</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        .tour-header {
+            height: 60vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .tour-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7));
+        }
+
+        .tour-details {
+            background: white;
+            margin-top: -100px;
+            position: relative;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .gallery-img {
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .gallery-img img {
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-img:hover img {
+            transform: scale(1.1);
+        }
+
+        .booking-card {
+            position: sticky;
+            top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Same Navbar as the homepage -->
+
+    <!-- Tour Cover Image -->
+    <header class="tour-header" style="background-image: url('./images/dendera.jpg');">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center text-white">
+                    <h1 class="display-4 fw-bold">Dendera and Abydos Temples</h1>
+                    <p class="lead">A historical journey to Egypt's oldest temples</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="row">
+            <!-- Tour Details -->
+            <div class="col-lg-8">
+                <div class="tour-details p-4">
+                    <!-- Quick Info -->
+                    <div class="quick-info mb-4">
+                        <div class="row g-4">
+                            <div class="col-md-3 text-center">
+                                <div class="feature-icon mx-auto">
+                                    <i class="fas fa-clock fa-lg text-primary"></i>
+                                </div>
+                                <h6>Duration</h6>
+                                <p class="mb-0">Full Day</p>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <div class="feature-icon mx-auto">
+                                    <i class="fas fa-users fa-lg text-primary"></i>
+                                </div>
+                                <h6>Group Size</h6>
+                                <p class="mb-0">1-45 People</p>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <div class="feature-icon mx-auto">
+                                    <i class="fas fa-language fa-lg text-primary"></i>
+                                </div>
+                                <h6>Languages</h6>
+                                <p class="mb-0">Arabic, English</p>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <div class="feature-icon mx-auto">
+                                    <i class="fas fa-car fa-lg text-primary"></i>
+                                </div>
+                                <h6>Transportation</h6>
+                                <p class="mb-0">Private Air-Conditioned Car</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tour Description -->
+                    <div class="tour-description mb-5">
+                        <h3 class="mb-4">Tour Description</h3>
+                        <p>Explore the beauty and grandeur of the Dendera and Abydos temples in a full-day tour. A professional tour guide will take you on a journey through ancient Egyptian history...</p>
+                        
+                        <h4 class="mt-4 mb-3">Highlights:</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Visit the stunning Dendera Temple</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Explore the historic Abydos Temple</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Professional Tour Guide</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Traditional Lunch</li>
+                        </ul>
+                    </div>
+
+                    <!-- Itinerary -->
+                    <div class="itinerary mb-5">
+                        <h3 class="mb-4">Itinerary</h3>
+                        <div class="timeline">
+                            <div class="time-item mb-4">
+                                <h5><i class="fas fa-sun me-2 text-warning"></i>Morning</h5>
+                                <p>Pick up from your hotel at 7:00 AM...</p>
+                            </div>
+                            <div class="time-item mb-4">
+                                <h5><i class="fas fa-coffee me-2 text-primary"></i>Afternoon</h5>
+                                <p>Lunch at a local restaurant...</p>
+                            </div>
+                            <div class="time-item">
+                                <h5><i class="fas fa-moon me-2 text-info"></i>Evening</h5>
+                                <p>Return to your hotel at 6:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Photo Gallery -->
+                    <div class="gallery mb-5">
+                        <h3 class="mb-4">Photo Gallery</h3>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="gallery-img">
+                                    <img src="./images/dendra.jpg" alt="Dendera Temple" class="img-fluid">
+                                </div>
+                            </div>
+                            <!-- More images -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Card -->
+            <div class="col-lg-4">
+                <div class="booking-card card p-4 mb-4">
+                    <h4 class="text-center mb-4">Book This Tour</h4>
+                    <div class="price-tag text-center mb-4">
+                        <span class="text-muted text-decoration-line-through">$70</span>
+                        <span class="h2 text-primary ms-2">$55</span>
+                        <small class="d-block text-muted">Per Person</small>
+                    </div>
+                    <form>
+                        <div class="mb-3">
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <select class="form-control" required>
+                                <option value="">Number of People</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <!-- More options -->
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Book Now</button>
+                    </form>
+                    <hr>
+                    <div class="contact-info text-center">
+                        <p class="mb-2">Need Help?</p>
+                        <a href="https://wa.me/+201061430805" class="btn btn-success mb-2">
+                            <i class="fab fa-whatsapp me-2"></i>Contact via WhatsApp
+                        </a>
+                        <a href="mailto:luxorbeyond@gmail.com" class="btn btn-outline-primary">
+                            <i class="fas fa-envelope me-2"></i>Email Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Same Footer as the homepage -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

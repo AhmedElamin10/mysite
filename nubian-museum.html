@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nubian Museum and Obelisk - Luxor Beyond</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #b8860b;
+            --secondary-color: #deb887;
+            --accent-color: #8b4513;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .tour-header {
+            height: 60vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .tour-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7));
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-img {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-img img {
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-img:hover img {
+            transform: scale(1.1);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .contact-info {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <header class="tour-header" style="background-image: url('./images/Nubian Museum.jpg');">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center">
+                    <h1 class="text-white display-4 mb-4" data-aos="fade-up">Nubian Museum and Obelisk</h1>
+                    <p class="text-white lead mb-0" data-aos="fade-up" data-aos-delay="100">
+                        Discover the rich heritage of Nubian civilization and ancient Egyptian engineering
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Tour Description -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Tour Description</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <p>Embark on a fascinating journey through Nubian history at the Nubian Museum, followed by a visit to the magnificent Unfinished Obelisk. This tour combines cultural exploration with ancient engineering marvels, offering insights into both Nubian heritage and ancient Egyptian stone-working techniques.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Museum Features -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Museum Highlights</h2>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-museum me-2 text-primary"></i>Museum Collection</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">Ancient Nubian artifacts</li>
+                                            <li class="mb-2">Archaeological discoveries</li>
+                                            <li class="mb-2">Cultural heritage exhibits</li>
+                                            <li class="mb-2">Historical documents</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-monument me-2 text-primary"></i>Obelisk Features</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">Largest known ancient obelisk</li>
+                                            <li class="mb-2">Ancient quarrying techniques</li>
+                                            <li class="mb-2">Engineering marvel</li>
+                                            <li class="mb-2">Historical significance</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Photo Gallery -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Photo Gallery</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="gallery-img">
+                                    <img src="./images/Nubian Museum.jpg" alt="Nubian Museum" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="gallery-img">
+                                    <img src="./images/Nubian Museum Interior.jpg" alt="Museum Interior" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="gallery-img">
+                                    <img src="./images/Unfinished Obelisk.jpg" alt="Unfinished Obelisk" class="img-fluid">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tour Services -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Tour Services</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-clock text-primary mb-3"></i><br>Duration</h5>
+                                        <p>3-4 hours<br>Morning or afternoon</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-car text-primary mb-3"></i><br>Transportation</h5>
+                                        <p>Hotel pickup & drop-off<br>Air-conditioned vehicle</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-user-tie text-primary mb-3"></i><br>Guide Service</h5>
+                                        <p>Professional Egyptologist<br>Available in multiple languages</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Important Tips -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Important Tips</h2>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-check-circle me-2 text-primary"></i>Do's</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">Wear comfortable shoes</li>
+                                            <li class="mb-2">Bring a camera</li>
+                                            <li class="mb-2">Stay hydrated</li>
+                                            <li class="mb-2">Ask questions</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-times-circle me-2 text-primary"></i>Don'ts</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">Don't touch exhibits</li>
+                                            <li class="mb-2">No flash photography</li>
+                                            <li class="mb-2">Don't bring food</li>
+                                            <li class="mb-2">Don't be late</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Location Map -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Location</h2>
+                        <div class="card">
+                            <div class="card-body p-0">
+                                <div class="ratio ratio-16x9">
+                                    <iframe 
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3645.0123456789!2d32.8833!3d24.0833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDA1JzAwLjAiTiAzMsKwNTMnMDAuMCJF!5e0!3m2!1sen!2seg!4v1690144457705!5m2!1sen!2seg" 
+                                        style="border:0;" 
+                                        allowfullscreen="" 
+                                        loading="lazy" 
+                                        referrerpolicy="no-referrer-when-downgrade">
+                                    </iframe>
+                                </div>
+                                <div class="p-3">
+                                    <h5 class="mb-3">Museum Location</h5>
+                                    <p class="mb-2">
+                                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                        As-Sadat Rd, Aswan
+                                    </p>
+                                    <p class="mb-0">
+                                        <i class="fas fa-info-circle text-primary me-2"></i>
+                                        Near the Cataract Hotel
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Contact Information -->
+                    <div class="contact-info sticky-top" style="top: 2rem;">
+                        <div class="card shadow-lg border-0" style="background: #b8860b;">
+                            <div class="card-body p-4">
+                                <h4 class="text-center mb-4" style="color: #fff; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">
+                                    <i class="fas fa-comments me-2"></i>Need Help?
+                                </h4>
+                                <div class="d-grid gap-3">
+                                    <a href="https://wa.me/+201061430805" class="btn position-relative overflow-hidden" 
+                                       style="background: rgba(255,255,255,0.95); color: #b8860b; font-weight: 600; padding: 15px 25px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fab fa-whatsapp me-2" style="font-size: 1.5rem;"></i>
+                                            <span style="font-size: 1.2rem;">Chat on WhatsApp</span>
+                                        </div>
+                                    </a>
+                                    <a href="mailto:luxorbeyond@gmail.com" class="btn position-relative overflow-hidden" 
+                                       style="background: rgba(255,255,255,0.2); color: white; font-weight: 500; padding: 15px 25px; border-radius: 50px; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fas fa-envelope me-2" style="font-size: 1.3rem;"></i>
+                                            <span style="font-size: 1.2rem;">Email Us</span>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="text-center mt-4" style="color: rgba(255,255,255,0.95); font-size: 0.95rem;">
+                                    <i class="fas fa-clock me-1"></i> Available 24/7
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+</body>
+</html>

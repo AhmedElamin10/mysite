@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edfu & Kom Ombo Temples - Luxor Beyond</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #daa520;
+            --secondary-color: #b8860b;
+            --accent-color: #ffd700;
+            --text-color: #1a1a1a;
+            --light-bg: #fff9e6;
+            --header-overlay: rgba(26, 26, 26, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            line-height: 1.8;
+            background-color: var(--light-bg);
+        }
+
+        .tour-header {
+            height: 70vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .tour-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(var(--header-overlay), rgba(0,0,0,0.8));
+            z-index: 1;
+        }
+
+        .tour-header .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .tour-header h1 {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .tour-header p {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            font-size: 1.25rem;
+        }
+
+        .section-title {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            background: #fff;
+            overflow: hidden;
+            border-bottom: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-bottom: 4px solid var(--accent-color);
+            box-shadow: 0 12px 40px rgba(218,165,32,0.2);
+        }
+
+        .feature-card .card-body {
+            padding: 2rem;
+        }
+
+        .gallery-img {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-img:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .contact-info {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .contact-info .feature-card {
+            background: linear-gradient(135deg, #daa520, #ffd700);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            color: #1a1a1a;
+        }
+
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .contact-info .btn {
+            background: rgba(255,255,255,0.95);
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            background: #fff;
+        }
+
+        .list-unstyled li {
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .list-unstyled li:hover {
+            transform: translateX(5px);
+        }
+
+        .text-success {
+            color: var(--primary-color) !important;
+        }
+
+        .text-warning {
+            color: var(--accent-color) !important;
+        }
+
+        .text-info {
+            color: var(--secondary-color) !important;
+        }
+
+        /* Timeline Styles */
+        .temple-timeline {
+            background: #fff;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .temple-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-bg);
+        }
+
+        .temple-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-right: 1rem;
+        }
+
+        .temple-header h3 {
+            margin: 0;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -6px;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--light-bg);
+        }
+
+        .timeline-year {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            color: var(--text-color);
+        }
+
+        @media (max-width: 768px) {
+            .tour-header {
+                height: 50vh;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .feature-card .card-body {
+                padding: 1.5rem;
+            }
+
+            .temple-timeline {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="tour-header" style="background-image: linear-gradient(var(--header-overlay), var(--header-overlay)), url('./images/ادفو.jpg'), url('./images/كومومبو.jpg'); background-size: 50% 100%; background-position: left top, right top; background-repeat: no-repeat;">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center">
+                    <h1 class="text-white display-4 mb-4" data-aos="fade-up">Edfu & Kom Ombo Temples</h1>
+                    <p class="text-white lead mb-0" data-aos="fade-up" data-aos-delay="100">
+                        Discover the magnificent temples of Horus and Sobek
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>    
+
+    <main class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Tour Description -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Tour Description</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="feature-card h-100 bg-light">
+                                    <div class="card-body">
+                                        <h4 class="text-primary mb-3">
+                                            <i class="fas fa-map-marked-alt me-2"></i>
+                                            The Experience
+                                        </h4>
+                                        <p>Embark on a fascinating journey through time as you explore two of Egypt's most remarkable temples. This full-day tour offers an intimate look at the architectural and religious heritage of ancient Egypt.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card h-100 bg-light">
+                                    <div class="card-body">
+                                        <h4 class="text-primary mb-3">
+                                            <i class="fas fa-camera me-2"></i>
+                                            What You'll See
+                                        </h4>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Temple of Horus at Edfu</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Temple of Kom Ombo</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Ancient hieroglyphics</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Nilometer</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card h-100 bg-light">
+                                    <div class="card-body">
+                                        <h4 class="text-primary mb-3">
+                                            <i class="fas fa-hands me-2"></i>
+                                            Cultural Activities
+                                        </h4>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="mb-2"><i class="fas fa-star text-warning me-2"></i>Guided temple tours</li>
+                                            <li class="mb-2"><i class="fas fa-star text-warning me-2"></i>Historical storytelling</li>
+                                            <li class="mb-2"><i class="fas fa-star text-warning me-2"></i>Photography sessions</li>
+                                            <li class="mb-2"><i class="fas fa-star text-warning me-2"></i>Crocodile museum visit</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card h-100 bg-light">
+                                    <div class="card-body">
+                                        <h4 class="text-primary mb-3">
+                                            <i class="fas fa-heart me-2"></i>
+                                            Why You'll Love It
+                                        </h4>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="mb-2"><i class="fas fa-gem text-info me-2"></i>Best-preserved ancient temples</li>
+                                            <li class="mb-2"><i class="fas fa-gem text-info me-2"></i>Unique dual temple design</li>
+                                            <li class="mb-2"><i class="fas fa-gem text-info me-2"></i>Expert Egyptologist guides</li>
+                                            <li class="mb-2"><i class="fas fa-gem text-info me-2"></i>Scenic Nile views</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Historical Timeline -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Historical Timeline</h2>
+                        
+                        <!-- Edfu Temple Timeline -->
+                        <div class="temple-timeline mb-5">
+                            <div class="temple-header">
+                                <i class="fas fa-gopuram temple-icon"></i>
+                                <h3>Edfu Temple</h3>
+                            </div>
+                            <div class="timeline-container">
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-year">237 BC</div>
+                                        <div class="timeline-text">Construction began under Ptolemy III</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-year">212-205 BC</div>
+                                        <div class="timeline-text">Main temple structure completed under Ptolemy IV</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-year">140-124 BC</div>
+                                        <div class="timeline-text">Decorative works added under Ptolemy VIII</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-year">57 BC</div>
+                                        <div class="timeline-text">Temple fully completed under Ptolemy XII</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-year">1860 AD</div>
+                                        <div class="timeline-text">Temple excavated and restored by Auguste Mariette</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kom Ombo Temple Timeline -->
+                        <div class="temple-timeline">
+                            <div class="temple-header">
+                                <i class="fas fa-gopuram temple-icon"></i>
+                                <h3>Kom Ombo Temple</h3>
+                            </div>
+                            <div class="timeline-container">
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-year">180 BC</div>
+                                        <div class="timeline-text">Initial construction under Ptolemy VI</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-year">150 BC</div>
+                                        <div class="timeline-text">Major expansion under Ptolemy VIII</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-year">47 BC</div>
+                                        <div class="timeline-text">Final additions under Ptolemy XII</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-year">Roman Period</div>
+                                        <div class="timeline-text">Additional decorations and modifications</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-year">19th Century</div>
+                                        <div class="timeline-text">Major restoration work began</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <style>
+                            .temple-timeline {
+                                background: #fff;
+                                border-radius: 12px;
+                                padding: 25px;
+                                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                            }
+
+                            .temple-header {
+                                display: flex;
+                                align-items: center;
+                                margin-bottom: 25px;
+                                padding-bottom: 15px;
+                                border-bottom: 2px solid var(--bs-primary);
+                            }
+
+                            .temple-icon {
+                                font-size: 2rem;
+                                color: var(--bs-primary);
+                                margin-right: 15px;
+                            }
+
+                            .temple-header h3 {
+                                margin: 0;
+                                color: var(--bs-primary);
+                                font-size: 1.5rem;
+                            }
+
+                            .timeline-container {
+                                position: relative;
+                                padding-left: 40px;
+                            }
+
+                            .timeline-container::before {
+                                content: '';
+                                position: absolute;
+                                left: 15px;
+                                top: 0;
+                                height: 100%;
+                                width: 2px;
+                                background: linear-gradient(to bottom, var(--bs-primary) 0%, #ddd 100%);
+                            }
+
+                            .timeline-item {
+                                position: relative;
+                                padding-bottom: 25px;
+                            }
+
+                            .timeline-dot {
+                                position: absolute;
+                                left: -40px;
+                                width: 20px;
+                                height: 20px;
+                                border-radius: 50%;
+                                background: var(--bs-primary);
+                                border: 4px solid #fff;
+                                box-shadow: 0 0 0 2px var(--bs-primary);
+                            }
+
+                            .timeline-content {
+                                background: #f8f9fa;
+                                border-radius: 8px;
+                                padding: 15px;
+                                margin-left: 15px;
+                                position: relative;
+                                transition: transform 0.3s ease;
+                            }
+
+                            .timeline-content:hover {
+                                transform: translateX(10px);
+                            }
+
+                            .timeline-content::before {
+                                content: '';
+                                position: absolute;
+                                left: -10px;
+                                top: 15px;
+                                border-style: solid;
+                                border-width: 10px 10px 10px 0;
+                                border-color: transparent #f8f9fa transparent transparent;
+                            }
+
+                            .timeline-year {
+                                display: inline-block;
+                                background: var(--bs-primary);
+                                color: #fff;
+                                padding: 4px 12px;
+                                border-radius: 20px;
+                                font-size: 0.9rem;
+                                margin-bottom: 8px;
+                            }
+
+                            .timeline-text {
+                                color: #555;
+                                line-height: 1.5;
+                            }
+
+                            @media (max-width: 768px) {
+                                .temple-timeline {
+                                    padding: 15px;
+                                }
+                                
+                                .timeline-container {
+                                    padding-left: 30px;
+                                }
+                                
+                                .timeline-dot {
+                                    left: -30px;
+                                }
+                            }
+                        </style>
+                    </section>
+
+                    <!-- Art & Architecture -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Art & Architecture</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-landmark me-2 text-primary"></i>Architecture</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <strong>Edfu Temple:</strong>
+                                                <p>Classic Egyptian temple architecture with massive pylons and a grand courtyard</p>
+                                            </li>
+                                            <li class="mb-2">
+                                                <strong>Kom Ombo Temple:</strong>
+                                                <p>Unique double temple design with symmetrical halls and sanctuaries</p>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-palette me-2 text-primary"></i>Art & Decorations</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <strong>Wall Reliefs:</strong>
+                                                <p>Detailed scenes depicting rituals, offerings, and mythological stories</p>
+                                            </li>
+                                            <li class="mb-2">
+                                                <strong>Hieroglyphics:</strong>
+                                                <p>Well-preserved inscriptions covering temple walls</p>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Photo Gallery -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Photo Gallery</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="feature-card gallery-img">
+                                    <img src="./images/Edfu Temple.jpg" alt="Edfu Temple" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card gallery-img">
+                                    <img src="./images/Kom Ombo Temple.jpg" alt="Kom Ombo Temple" class="img-fluid">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Surrounding Area -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Surrounding Area</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-map-marked-alt me-2 text-primary"></i>Nearby Attractions</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">Nile River</li>
+                                            <li class="mb-2">Crocodile Museum</li>
+                                            <li class="mb-2">Local Markets</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-utensils me-2 text-primary"></i>Local Experience</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">Traditional restaurants</li>
+                                            <li class="mb-2">Nile felucca rides</li>
+                                            <li class="mb-2">Local handicrafts</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Photography Guide -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Photography Guide</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-sun text-primary mb-3"></i><br>Best Time</h5>
+                                        <p>Early morning or late afternoon for best lighting</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-camera text-primary mb-3"></i><br>Best Spots</h5>
+                                        <p>Temple pylons, inner courtyards, and relief details</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-lightbulb text-primary mb-3"></i><br>Tips</h5>
+                                        <p>Wide-angle lens for architecture, macro for hieroglyphics</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Visitor Services -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Visitor Services</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-ticket-alt text-primary mb-3"></i><br>Tickets</h5>
+                                        <p>Available at temple entrances<br>Guide service available</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-restroom text-primary mb-3"></i><br>Facilities</h5>
+                                        <p>Restrooms available<br>Gift shops and cafes</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-clock text-primary mb-3"></i><br>Hours</h5>
+                                        <p>Open daily<br>6:00 AM - 5:00 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Important Tips -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Important Tips</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-check-circle me-2 text-primary"></i>Do's</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">Wear comfortable walking shoes</li>
+                                            <li class="mb-2">Bring water and sun protection</li>
+                                            <li class="mb-2">Visit early morning or late afternoon</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-times-circle me-2 text-primary"></i>Don'ts</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">Touch temple walls or reliefs</li>
+                                            <li class="mb-2">Use flash photography inside</li>
+                                            <li class="mb-2">Skip the crocodile museum</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Location Map -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Location</h2>
+                        <div class="feature-card">
+                            <div class="card-body p-0">
+                                <div class="ratio ratio-16x9">
+                                    <iframe 
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1774.3037666287442!2d32.87262237387882!3d24.977727099999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1449ed130bac4eab%3A0xf260759eaff3d5e5!2sTemple%20of%20Edfu!5e1!3m2!1sen!2seg!4v1705366384443!5m2!1sen!2seg"
+                                        style="border:0;" 
+                                        allowfullscreen="" 
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                                <div class="p-3">
+                                    <h5 class="mb-3">Edfu Temple </h5>
+                                    <p class="mb-2">
+                                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                        Adfo, Edfu, Aswan Governorate, Egypt
+                                    </p>
+                                    
+                                    <p class="mb-0">
+                                        <i class="fas fa-directions text-primary me-2"></i>
+                                        <a href="https://www.google.com/maps/place/Temple+of+Edfu/@24.9777271,32.8751973,17z/data=!3m1!4b1!4m6!3m5!1s0x1449ed130bac4eab:0xf260759eaff3d5e5!8m2!3d24.9777271!4d32.8726224!16s%2Fm%2F02qvprn?entry=ttu" 
+                                           target="_blank" 
+                                           class="text-decoration-none">
+                                            Get Directions
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="feature-card mt-4">
+                            <div class="card-body p-0">
+                                <div class="ratio ratio-16x9">
+                                    <iframe 
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1814.4027666287442!2d32.92814237387882!3d24.452127099999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x143664b7b0bbc1c1%3A0x5dd99a2d26c6b40!2sTemple%20of%20Kom%20Ombo!5e1!3m2!1sen!2seg!4v1705366384443!5m2!1sen!2seg"
+                                        style="border:0;" 
+                                        allowfullscreen="" 
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                                <div class="p-3">
+                                    <h5 class="mb-3">Kom Ombo Temple</h5>
+                                    <p class="mb-2">
+                                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                        Nagoa Ash Shatb, Kom Ombo, Aswan Governorate, Egypt
+                                    </p>
+                                    
+                                    <p class="mb-0">
+                                        <i class="fas fa-directions text-primary me-2"></i>
+                                        <a href="https://www.google.com/maps/place/%D9%85%D8%B9%D8%A8%D8%AF+%D9%83%D9%88%D9%85+%D8%A3%D9%85%D8%A8%D9%88%E2%80%AD/@24.4521332,32.9310068,17z/data=!3m1!4b1!4m6!3m5!1s0x14360fb1581ad7a5:0x3cbfefca02f424fc!8m2!3d24.4521332!4d32.9284319!16zL20vMHFtbms?entry=ttu&g_ep=EgoyMDI1MDExMC4wIKXMDSoASAFQAw%3D%3D" 
+                                           target="_blank" 
+                                           class="text-decoration-none">
+                                            Get Directions
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Contact Information -->
+                    <div class="feature-card contact-info sticky-top" style="top: 2rem;">
+                        <div class="card shadow-lg border-0" style="background: #daa520;">
+                            <div class="card-body p-4">
+                                <h4 class="text-center mb-4" style="color: #fff; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">
+                                    <i class="fas fa-comments me-2"></i>Need Help?
+                                </h4>
+                                <div class="d-grid gap-3">
+                                    <a href="https://wa.me/+201061430805" class="btn btn-primary btn-lg" 
+                                       style="background: rgba(255,255,255,0.95); color: #daa520; font-weight: 600; padding: 15px 25px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fab fa-whatsapp me-2" style="font-size: 1.5rem;"></i>
+                                            <span style="font-size: 1.2rem;">Chat on WhatsApp</span>
+                                        </div>
+                                    </a>
+                                    <a href="mailto:luxorbeyond@gmail.com" class="btn position-relative overflow-hidden" 
+                                       style="background: rgba(255,255,255,0.2); color: white; font-weight: 500; padding: 15px 25px; border-radius: 50px; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fas fa-envelope me-2" style="font-size: 1.3rem;"></i>
+                                            <span style="font-size: 1.2rem;">Email Us</span>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="text-center mt-4" style="color: rgba(255,255,255,0.95); font-size: 0.95rem;">
+                                    <i class="fas fa-clock me-1"></i> Available 24/7
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+</body>
+</html>

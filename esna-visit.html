@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esna Temple - Luxor Beyond</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #daa520;
+            --secondary-color: #b8860b;
+            --accent-color: #ffd700;
+            --text-color: #1a1a1a;
+            --light-bg: #fff9e6;
+            --header-overlay: rgba(26, 26, 26, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            line-height: 1.8;
+            background-color: var(--light-bg);
+        }
+
+        .tour-header {
+            height: 70vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .tour-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(var(--header-overlay), rgba(0,0,0,0.8));
+            z-index: 1;
+        }
+
+        .tour-header .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .tour-header h1 {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .tour-header p {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            font-size: 1.25rem;
+        }
+
+        .section-title {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            background: #fff;
+            overflow: hidden;
+            border-bottom: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-bottom: 4px solid var(--accent-color);
+            box-shadow: 0 12px 40px rgba(218,165,32,0.2);
+        }
+
+        .feature-card .card-body {
+            padding: 2rem;
+        }
+
+        .gallery-img {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-img:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .contact-info {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .contact-info .feature-card {
+            background: linear-gradient(135deg, #daa520, #ffd700);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            color: #1a1a1a;
+        }
+
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .contact-info .btn {
+            background: rgba(255,255,255,0.95);
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            background: #fff;
+        }
+
+        .list-unstyled li {
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .list-unstyled li:hover {
+            transform: translateX(5px);
+        }
+
+        .text-success {
+            color: var(--primary-color) !important;
+        }
+
+        .text-warning {
+            color: var(--accent-color) !important;
+        }
+
+        .text-info {
+            color: var(--secondary-color) !important;
+        }
+
+        @media (max-width: 768px) {
+            .tour-header {
+                height: 50vh;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .feature-card .card-body {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="tour-header position-relative" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('./images/Esna Temple.jpg'); background-position: center; background-size: cover; background-repeat: no-repeat; height: 70vh;">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center">
+                    <h1 class="display-2 text-white mb-4" data-aos="fade-up">Esna Temple</h1>
+                    <p class="lead text-white mb-5" data-aos="fade-up" data-aos-delay="100">Discover the hidden gem of Ptolemaic-Roman architecture</p>
+                    
+                </div>
+            </div>
+        </div>
+        <div class="overlay"></div>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Tour Description -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Tour Description</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="feature-card h-100 bg-light">
+                                    <div class="card-body">
+                                        <h4 class="text-primary mb-3">
+                                            <i class="fas fa-map-marked-alt me-2"></i>
+                                            The Experience
+                                        </h4>
+                                        <p>Discover the hidden gem of Upper Egypt - the Temple of Esna. This remarkable journey takes you through centuries of history, where ancient Egyptian architecture meets Greco-Roman influences in a beautifully preserved temple dedicated to the ram-headed god Khnum.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card h-100 bg-light">
+                                    <div class="card-body">
+                                        <h4 class="text-primary mb-3">
+                                            <i class="fas fa-camera me-2"></i>
+                                            What You'll See
+                                        </h4>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Temple of Khnum</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Roman-era hieroglyphics</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Colorful temple ceiling</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Ancient marketplace</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card h-100 bg-light">
+                                    <div class="card-body">
+                                        <h4 class="text-primary mb-3">
+                                            <i class="fas fa-hands me-2"></i>
+                                            Cultural Activities
+                                        </h4>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="mb-2"><i class="fas fa-star text-warning me-2"></i>Expert-guided temple tour</li>
+                                            <li class="mb-2"><i class="fas fa-star text-warning me-2"></i>Local market exploration</li>
+                                            <li class="mb-2"><i class="fas fa-star text-warning me-2"></i>Traditional craft demonstrations</li>
+                                            <li class="mb-2"><i class="fas fa-star text-warning me-2"></i>Historical storytelling</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card h-100 bg-light">
+                                    <div class="card-body">
+                                        <h4 class="text-primary mb-3">
+                                            <i class="fas fa-heart me-2"></i>
+                                            Why You'll Love It
+                                        </h4>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="mb-2"><i class="fas fa-gem text-info me-2"></i>Off-the-beaten-path experience</li>
+                                            <li class="mb-2"><i class="fas fa-gem text-info me-2"></i>Unique Roman-era artwork</li>
+                                            <li class="mb-2"><i class="fas fa-gem text-info me-2"></i>Authentic local atmosphere</li>
+                                            <li class="mb-2"><i class="fas fa-gem text-info me-2"></i>Less crowded than major sites</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Historical Timeline -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Historical Timeline</h2>
+                        <div class="timeline">
+                            <div class="feature-card mb-4">
+                                <div class="card-body">
+                                    <h5 class="text-primary mb-3">Temple Construction</h5>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-3">
+                                            <i class="fas fa-calendar-alt text-primary me-2"></i>
+                                            <strong>Initial Construction:</strong> 180-145 BC during the Ptolemaic period
+                                        </li>
+                                        <li class="mb-3">
+                                            <i class="fas fa-crown text-primary me-2"></i>
+                                            <strong>Built by:</strong> Ptolemy VI Philometor
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-star text-primary me-2"></i>
+                                            <strong>Dedicated to:</strong> Khnum, the ram-headed creator god
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="feature-card mb-4">
+                                <div class="card-body">
+                                    <h5 class="text-primary mb-3">Roman Period</h5>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-3">
+                                            <i class="fas fa-calendar-alt text-primary me-2"></i>
+                                            <strong>Major Expansion:</strong> 1st-3rd centuries AD
+                                        </li>
+                                        <li class="mb-3">
+                                            <i class="fas fa-paint-brush text-primary me-2"></i>
+                                            <strong>Decorations:</strong> Added by various Roman emperors including Claudius and Vespasian
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-landmark text-primary me-2"></i>
+                                            <strong>Architectural Additions:</strong> Hypostyle hall with 24 columns and astronomical ceiling
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="feature-card">
+                                <div class="card-body">
+                                    <h5 class="text-primary mb-3">Modern History</h5>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-3">
+                                            <i class="fas fa-clock text-primary me-2"></i>
+                                            <strong>Rediscovery:</strong> Temple was partially buried under 9 meters of debris until the early 19th century
+                                        </li>
+                                        <li class="mb-3">
+                                            <i class="fas fa-tools text-primary me-2"></i>
+                                            <strong>Excavation:</strong> Major clearing work began in 1843 and continued into the 20th century
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-university text-primary me-2"></i>
+                                            <strong>Present Day:</strong> Important archaeological site and tourist destination
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Visitor Tips -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Visitor Tips</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="fas fa-sun text-warning me-2"></i>What to Bring</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Comfortable walking shoes</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Sun protection (hat, sunscreen)</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Water bottle</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Camera</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Small flashlight for viewing reliefs</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="fas fa-lightbulb text-warning me-2"></i>Good to Know</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2"><i class="fas fa-info-circle text-primary me-2"></i>Best visited in early morning</li>
+                                            <li class="mb-2"><i class="fas fa-info-circle text-primary me-2"></i>Temple is below ground level</li>
+                                            <li class="mb-2"><i class="fas fa-info-circle text-primary me-2"></i>Steps can be steep - watch your step</li>
+                                            <li class="mb-2"><i class="fas fa-info-circle text-primary me-2"></i>Photography is allowed</li>
+                                            <li><i class="fas fa-info-circle text-primary me-2"></i>Local guides available</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="fas fa-clock text-warning me-2"></i>Best Time to Visit</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2"><i class="fas fa-sun text-warning me-2"></i><strong>Morning:</strong> Best lighting for photography (7:00 AM - 10:00 AM)</li>
+                                            <li class="mb-2"><i class="fas fa-temperature-high text-danger me-2"></i><strong>Avoid:</strong> Mid-day heat (12:00 PM - 3:00 PM)</li>
+                                            <li><i class="fas fa-moon text-primary me-2"></i><strong>Evening:</strong> Pleasant temperatures, good for detailed relief viewing (3:00 PM - 5:00 PM)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Art & Architecture -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Art & Architecture</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-landmark me-2 text-primary"></i>Temple Features</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <strong>Architecture:</strong>
+                                                <p>Ptolemaic-Roman style with detailed reliefs</p>
+                                            </li>
+                                            <li class="mb-2">
+                                                <strong>Notable Elements:</strong>
+                                                <p>Hypostyle hall with 24 columns, astronomical ceiling</p>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-palette me-2 text-primary"></i>Decorations</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <strong>Relief Work:</strong>
+                                                <p>Intricate hieroglyphic inscriptions and scenes</p>
+                                            </li>
+                                            <li class="mb-2">
+                                                <strong>Themes:</strong>
+                                                <p>Religious ceremonies, offerings to deities</p>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Photo Gallery -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Photo Gallery</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card gallery-img">
+                                    <img src="./images/Esna Temple.jpg" alt="Esna Temple" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card gallery-img">
+                                    <img src="./images/Esna Temple Interior.jpg" alt="Temple Interior" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card gallery-img">
+                                    <img src="./images/Esna Temple Reliefs.jpg" alt="Temple Reliefs" class="img-fluid">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Visitor Services -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Visitor Services</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-ticket-alt text-primary mb-3"></i><br>Tickets</h5>
+                                        <p>Available at entrance<br>Student discounts available</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-clock text-primary mb-3"></i><br>Hours</h5>
+                                        <p>7:00 AM - 4:00 PM<br>Open daily</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-car text-primary mb-3"></i><br>Transportation</h5>
+                                        <p>Private transfer<br>Air-conditioned vehicle</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Important Tips -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Important Tips</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-check-circle me-2 text-primary"></i>Do's</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">Bring a camera</li>
+                                            <li class="mb-2">Wear comfortable shoes</li>
+                                            <li class="mb-2">Stay hydrated</li>
+                                            <li class="mb-2">Listen to guide's explanations</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-times-circle me-2 text-primary"></i>Don'ts</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">Touch the reliefs</li>
+                                            <li class="mb-2">Use flash photography</li>
+                                            <li class="mb-2">Lean on columns</li>
+                                            <li class="mb-2">Wander off alone</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Location Map -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Location</h2>
+                        <div class="feature-card">
+                            <div class="card-body p-0">
+                                <div class="ratio ratio-16x9 mb-4">
+                                    <iframe 
+                                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1822.4052358773657!2d32.5562591!3d25.2934208!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1449a5759a76b2eb%3A0x538bc7b4cdbb8e3f!2z2YXYudio2K8g2K7Zhdin2YU!5e0!3m2!1sen!2seg!4v1705366059149!5m2!1sen!2seg"
+                                        style="border:0;" 
+                                        allowfullscreen="" 
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                                <div class="p-3">
+                                    <h5 class="mb-3">Temple of Esna</h5>
+                                    <p class="mb-2">
+                                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                        Esna, Luxor Governorate, Egypt
+                                    </p>
+                                    <p class="mb-0">
+                                        <i class="fas fa-directions text-primary me-2"></i>
+                                        <a href="https://www.google.com/maps/place/%D9%85%D8%B9%D8%A8%D8%AF+%D8%AE%D9%86%D9%88%D9%85%E2%80%AD/@25.2934208,32.558834,17z/data=!3m1!4b1!4m6!3m5!1s0x1449a5759a76b2eb:0x538bc7b4cdbb8e3f!8m2!3d25.2934208!4d32.5562591!16s%2Fg%2F1229bq_y?entry=ttu&g_ep=EgoyMDI1MDExMC4wIKXMDSoASAFQAw%3D%3D" 
+                                           target="_blank" 
+                                           class="text-decoration-none">
+                                            Get Directions
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Contact Information -->
+                    <div class="feature-card contact-info sticky-top" style="top: 2rem;">
+                        <div class="card shadow-lg border-0" style="background: #daa520;">
+                            <div class="card-body p-4">
+                                <h4 class="text-center mb-4" style="color: #fff; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">
+                                    <i class="fas fa-comments me-2"></i>Need Help?
+                                </h4>
+                                <div class="d-grid gap-3">
+                                    <a href="https://wa.me/+201061430805" class="btn btn-primary btn-lg" 
+                                       style="background: rgba(255,255,255,0.95); color: #daa520; font-weight: 600; padding: 15px 25px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fab fa-whatsapp me-2" style="font-size: 1.5rem;"></i>
+                                            <span style="font-size: 1.2rem;">Chat on WhatsApp</span>
+                                        </div>
+                                    </a>
+                                    <a href="mailto:luxorbeyond@gmail.com" class="btn position-relative overflow-hidden" 
+                                       style="background: rgba(255,255,255,0.2); color: white; font-weight: 500; padding: 15px 25px; border-radius: 50px; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fas fa-envelope me-2" style="font-size: 1.3rem;"></i>
+                                            <span style="font-size: 1.2rem;">Email Us</span>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="text-center mt-4" style="color: rgba(255,255,255,0.95); font-size: 0.95rem;">
+                                    <i class="fas fa-clock me-1"></i> Available 24/7
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+</body>
+</html>

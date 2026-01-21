@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dendera & Abydos Temples - Luxor Beyond</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #daa520;
+            --secondary-color: #b8860b;
+            --accent-color: #ffd700;
+            --text-color: #1a1a1a;
+            --light-bg: #fff9e6;
+            --header-overlay: rgba(26, 26, 26, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            line-height: 1.8;
+            background-color: var(--light-bg);
+        }
+
+        .tour-header {
+            height: 70vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .tour-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(var(--header-overlay), rgba(0,0,0,0.8));
+        }
+
+        .section-title {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            background: #fff;
+            overflow: hidden;
+            border-bottom: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-bottom: 4px solid var(--accent-color);
+            box-shadow: 0 12px 40px rgba(218,165,32,0.2);
+        }
+
+        .feature-card .card-body {
+            padding: 2rem;
+        }
+
+        .gallery-img {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-img:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .contact-info {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .price-list, .info-list {
+            padding: 1.5rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .info-list div {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            transition: background-color 0.3s ease;
+        }
+
+        .info-list div:hover {
+            background-color: var(--light-bg);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            color: #1a1a1a;
+        }
+
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .accordion-item {
+            border: none;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--light-bg);
+            color: var(--primary-color);
+        }
+
+        .contact-info .feature-card {
+            background: linear-gradient(135deg, #daa520, #ffd700);
+        }
+
+        .contact-info .btn {
+            background: rgba(255,255,255,0.95);
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            background: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .tour-header {
+                height: 50vh;
+            }
+            
+            .price-list, .info-list {
+                margin-bottom: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="tour-header" style="background-image: url('./images/dendra.jpg'), url('./images/ابيدوس.jpg'); background-size: 50% 100%; background-position: left top, right top; background-repeat: no-repeat;">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center">
+                    <h1 class="text-white display-4 mb-4" data-aos="fade-up">Dendera & Abydos Temples</h1>
+                    <p class="text-white lead mb-0" data-aos="fade-up" data-aos-delay="100">
+                        Discover the magnificent temples of Ancient Egypt
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+
+    <main class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+
+                    <!-- Historical Timeline -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Historical Timeline</h2>
+                        <div class="timeline">
+                            <div class="feature-card mb-4">
+                                <div class="card-body">
+                                    <h5 class="text-primary mb-3">Dendera Temple</h5>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-3">
+                                            <i class="fas fa-calendar-alt text-primary me-2"></i>
+                                            <strong>Construction Period:</strong> 54 BC - 98 AD
+                                        </li>
+                                        <li class="mb-3">
+                                            <i class="fas fa-crown text-primary me-2"></i>
+                                            <strong>Built by:</strong> Ptolemaic Dynasty and Roman Emperors
+                                        </li>
+                                        <li class="mb-3">
+                                            <i class="fas fa-star text-primary me-2"></i>
+                                            <strong>Dedicated to:</strong> Hathor, goddess of love, beauty, music, and motherhood
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-landmark text-primary me-2"></i>
+                                            <strong>Historical Significance:</strong> One of the best-preserved temple complexes in Egypt, featuring the famous zodiac ceiling and unique architectural elements
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="feature-card mb-4">
+                                <div class="card-body">
+                                    <h5 class="text-primary mb-3">Abydos Temple</h5>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-3">
+                                            <i class="fas fa-calendar-alt text-primary me-2"></i>
+                                            <strong>Construction Period:</strong> c. 1290 BC
+                                        </li>
+                                        <li class="mb-3">
+                                            <i class="fas fa-crown text-primary me-2"></i>
+                                            <strong>Built by:</strong> Seti I and completed by Ramesses II
+                                        </li>
+                                        <li class="mb-3">
+                                            <i class="fas fa-star text-primary me-2"></i>
+                                            <strong>Dedicated to:</strong> Osiris, god of death and resurrection
+                                        </li>
+                                        <li class="mb-3">
+                                            <i class="fas fa-landmark text-primary me-2"></i>
+                                            <strong>Historical Significance:</strong> One of the oldest religious sites in Egypt, containing the famous Abydos King List and remarkable wall reliefs
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-book text-primary me-2"></i>
+                                            <strong>Religious Importance:</strong> Major pilgrimage center in ancient Egypt, believed to be where Osiris was buried
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="feature-card">
+                                <div class="card-body">
+                                    <h5 class="text-primary mb-3">Modern History</h5>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-3">
+                                            <i class="fas fa-clock text-primary me-2"></i>
+                                            <strong>Rediscovery:</strong> Both temples were extensively studied and documented during Napoleon's expedition to Egypt (1798-1801)
+                                        </li>
+                                        <li class="mb-3">
+                                            <i class="fas fa-tools text-primary me-2"></i>
+                                            <strong>Restoration:</strong> Major conservation work carried out in the 20th century
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-university text-primary me-2"></i>
+                                            <strong>Present Day:</strong> Both temples are major archaeological sites and popular tourist destinations
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Art and Architecture -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Art and Architecture</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-landmark me-2 text-primary"></i>Dendera Features</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">Famous astronomical ceiling</li>
+                                            <li class="mb-2">Crypts with relief decorations</li>
+                                            <li class="mb-2">Sacred lake and temple grounds</li>
+                                            <li class="mb-2">Roman birth house (Mammisi)</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-monument me-2 text-primary"></i>Abydos Features</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">Temple of Seti I</li>
+                                            <li class="mb-2">Famous King List</li>
+                                            <li class="mb-2">Osireion structure</li>
+                                            <li class="mb-2">Detailed wall reliefs</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Photo Gallery -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Photo Gallery</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card gallery-item">
+                                    <img src="./images/FamousDendera.jpg" alt="Dendera Temple Ceiling" class="img-fluid rounded">
+                                    <div class="gallery-caption">Famous astronomical ceiling at Dendera</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card gallery-item">
+                                    <img src="./images/Dendera Temple Columns.jpg" alt="Dendera Temple Columns" class="img-fluid rounded">
+                                    <div class="gallery-caption">Hathor-headed columns</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card gallery-item">
+                                    <img src="./images/Abydos Temple Relief.jpg" alt="Abydos Temple Relief" class="img-fluid rounded">
+                                    <div class="gallery-caption">Detailed reliefs at Abydos</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FAQ Section -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Frequently Asked Questions</h2>
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                        What is the best time to visit these temples?
+                                    </button>
+                                </h3>
+                                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        The best time to visit is early morning or late afternoon to avoid the peak heat of the day. The temples are open from 6:00 AM to 5:00 PM daily.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        Is photography allowed inside the temples?
+                                    </button>
+                                </h3>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Yes, photography is allowed inside both temples. However, flash photography is prohibited to preserve the ancient paintings and reliefs.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        How long does the tour take?
+                                    </button>
+                                </h3>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        The full tour takes approximately 8-9 hours, including travel time from Luxor. We spend about 1.5 hours at each temple.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Visitor Tips -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Visitor Tips</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="fas fa-sun text-warning me-2"></i>What to Bring</h5>
+                                        <ul class="list-unstyled">
+                                            <li><i class="fas fa-check text-success me-2"></i>Comfortable walking shoes</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Sun hat and sunscreen</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Water bottle</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Camera</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Light clothing</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="fas fa-lightbulb text-warning me-2"></i>Good to Know</h5>
+                                        <ul class="list-unstyled">
+                                            <li><i class="fas fa-info-circle text-primary me-2"></i>Modest dress is recommended</li>
+                                            <li><i class="fas fa-info-circle text-primary me-2"></i>Guides are available at both sites</li>
+                                            <li><i class="fas fa-info-circle text-primary me-2"></i>Best photos are early morning</li>
+                                            <li><i class="fas fa-info-circle text-primary me-2"></i>Restrooms available at both sites</li>
+                                            <li><i class="fas fa-info-circle text-primary me-2"></i>Souvenir shops nearby</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tour Services -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Tour Services</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-clock text-primary mb-3"></i><br>Duration</h5>
+                                        <p>Full day tour<br>10-12 hours</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-car text-primary mb-3"></i><br>Transportation</h5>
+                                        <p>Private air-conditioned vehicle<br>Hotel pickup & drop-off</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-user-tie text-primary mb-3"></i><br>Guide Service</h5>
+                                        <p>Professional Egyptologist guide<br>Available in multiple languages</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Important Tips -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Important Tips</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-check-circle me-2 text-primary"></i>Do's</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">Wear comfortable walking shoes</li>
+                                            <li class="mb-2">Bring a camera</li>
+                                            <li class="mb-2">Carry water</li>
+                                            <li class="mb-2">Wear sun protection</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-times-circle me-2 text-primary"></i>Don'ts</h5>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">Don't forget your ID/passport</li>
+                                            <li class="mb-2">Don't use flash photography inside</li>
+                                            <li class="mb-2">Don't touch the reliefs</li>
+                                            <li class="mb-2">Don't be late for pickup</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Location Map -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Temple Locations</h2>
+                        <div class="feature-card">
+                            <div class="card-body">
+                                <!-- Dendera -->
+                                <h5><i class="fas fa-map-marker-alt text-primary me-2"></i>Dendera Temple</h5>
+                                <div class="ratio ratio-16x9 mb-4">
+                                    <iframe 
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3631.7262742749096!2d32.6690674!3d26.1419097!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x144eb0d63e771ee3%3A0x7f66fc2ad5e5a4ac!2sDendera%20Temple%20Complex!5e0!3m2!1sen!2seg!4v1705366384443!5m2!1sen!2seg" 
+                                        style="border:0;" 
+                                        allowfullscreen="" 
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                                <div class="p-3">
+                                    <h5 class="mb-3">Dendera Temple Complex</h5>
+                                    <p class="mb-2">
+                                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                        Qena Governorate, Egypt
+                                    </p>
+                                    <p class="mb-0">
+                                        <i class="fas fa-directions text-primary me-2"></i>
+                                        <a href="https://www.google.com/maps/dir//Dendera+Temple+Complex/" 
+                                           target="_blank" 
+                                           class="text-decoration-none">
+                                            Get Directions
+                                        </a>
+                                    </p>
+                                </div>
+                    
+                                <!-- Abydos -->
+                                <h5 class="mt-4"><i class="fas fa-map-marker-alt text-primary me-2"></i>Abydos Temple</h5>
+                                <div class="ratio ratio-16x9 mb-4">
+                                    <iframe 
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.0397934422387!2d31.9179583!3d26.1850203!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x144f59a057ed0e3d%3A0xd65fbb557d10595b!2sTemple%20of%20Seti%20I!5e0!3m2!1sen!2seg!4v1705366384443!5m2!1sen!2seg" 
+                                        style="border:0;" 
+                                        allowfullscreen="" 
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                                <div class="p-3">
+                                    <h5 class="mb-3">Abydos Temple</h5>
+                                    <p class="mb-2">
+                                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                        Al Balyana, Sohag Governorate, Egypt
+                                    </p>
+                                    <p class="mb-0">
+                                        <i class="fas fa-directions text-primary me-2"></i>
+                                        <a href="https://www.google.com/maps/dir//Temple+of+Seti+I/" 
+                                           target="_blank" 
+                                           class="text-decoration-none">
+                                            Get Directions
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Contact Information -->
+                    <div class="feature-card contact-info sticky-top" style="top: 2rem;">
+                        <div class="card shadow-lg border-0" style="background: #daa520;">
+                            <div class="card-body p-4">
+                                <h4 class="text-center mb-4" style="color: #fff; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">
+                                    <i class="fas fa-comments me-2"></i>Need Help?
+                                </h4>
+                                <div class="d-grid gap-3">
+                                    <a href="https://wa.me/+201061430805" class="btn btn-primary btn-lg" 
+                                       style="background: rgba(255,255,255,0.95); color: #daa520; font-weight: 600; padding: 15px 25px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fab fa-whatsapp me-2" style="font-size: 1.5rem;"></i>
+                                            <span style="font-size: 1.2rem;">Chat on WhatsApp</span>
+                                        </div>
+                                    </a>
+                                    <a href="mailto:luxorbeyond@gmail.com" class="btn position-relative overflow-hidden" 
+                                       style="background: rgba(255,255,255,0.2); color: white; font-weight: 500; padding: 15px 25px; border-radius: 50px; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fas fa-envelope me-2" style="font-size: 1.3rem;"></i>
+                                            <span style="font-size: 1.2rem;">Email Us</span>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="text-center mt-4" style="color: rgba(255,255,255,0.95); font-size: 0.95rem;">
+                                    <i class="fas fa-clock me-1"></i> Available 24/7
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // وظيفة تأكيد الحجز
+        function submitBooking() {
+            const form = document.getElementById('bookingForm');
+            if (form.checkValidity()) {
+                // يمكن هنا إضافة كود لإرسال البيانات إلى الخادم
+                alert('تم استلام طلب الحجز بنجاح! سنتواصل معك قريباً لتأكيد الحجز.');
+                $('#bookingModal').modal('hide');
+            } else {
+                form.reportValidity();
+            }
+        }
+
+        // حساب السعر الإجمالي
+        function calculateTotal() {
+            const adults = parseInt(document.querySelector('select[name="adults"]').value);
+            const children = parseInt(document.querySelector('select[name="children"]').value);
+            const total = (adults * 120) + (children * 60);
+            document.getElementById('totalPrice').textContent = `$${total}`;
+        }
+
+        // تكبير الصور في المعرض
+        document.querySelectorAll('.gallery-img img').forEach(image => {
+            image.addEventListener('click', () => {
+                const modal = document.createElement('div');
+                modal.classList.add('modal', 'fade');
+                modal.innerHTML = `
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-body p-0">
+                                <img src="${image.src}" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                new bootstrap.Modal(modal).show();
+                modal.addEventListener('hidden.bs.modal', () => modal.remove());
+            });
+        });
+    </script>
+</body>
+</html>

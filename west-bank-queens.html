@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valley of the Queens - Luxor Beyond</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #daa520;
+            --secondary-color: #b8860b;
+            --accent-color: #ffd700;
+            --text-color: #1a1a1a;
+            --light-bg: #fff9e6;
+            --header-overlay: rgba(26, 26, 26, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            line-height: 1.8;
+            background-color: var(--light-bg);
+        }
+
+        .tour-header {
+            height: 70vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .tour-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(var(--header-overlay), rgba(0,0,0,0.8));
+            z-index: 1;
+        }
+
+        .tour-header .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .tour-header h1 {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .tour-header p {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            font-size: 1.25rem;
+        }
+
+        .section-title {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            background: #fff;
+            overflow: hidden;
+            border-bottom: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-bottom: 4px solid var(--accent-color);
+            box-shadow: 0 12px 40px rgba(218,165,32,0.2);
+        }
+
+        .feature-card .card-body {
+            padding: 2rem;
+        }
+
+        .gallery-img {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-img:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .contact-info {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .contact-info .feature-card {
+            background: linear-gradient(135deg, #daa520, #ffd700);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            color: #1a1a1a;
+        }
+
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .contact-info .btn {
+            background: rgba(255,255,255,0.95);
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            background: #fff;
+        }
+
+        .list-unstyled li {
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .list-unstyled li:hover {
+            transform: translateX(5px);
+        }
+
+        .text-success {
+            color: var(--primary-color) !important;
+        }
+
+        .text-warning {
+            color: var(--accent-color) !important;
+        }
+
+        .text-info {
+            color: var(--secondary-color) !important;
+        }
+
+        .timeline-item {
+            padding: 1.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .timeline-item h5 {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item i {
+            color: var(--primary-color);
+            width: 40px;
+            text-align: center;
+        }
+
+        .timeline-item p {
+            color: var(--text-color);
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .tour-header {
+                height: 50vh;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .feature-card .card-body {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="tour-header" style="background-image: url('./images/Valley of the Queens.jpg');">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12 text-center text-white">
+                    <h1 class="display-4 fw-bold mb-4">Valley of the Queens</h1>
+                    <p class="lead mb-0">Discover the eternal resting place of Egypt's most powerful queens</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Tour Description -->
+                    <section class="mb-5 feature-card" data-aos="fade-up">
+                        <h2 class="section-title">Tour Description</h2>
+                        <div class="highlight-card">
+                            <p class="lead">Explore the Valley of the Queens, where the wives of pharaohs were laid to rest in magnificently decorated tombs. Experience this historical journey in a unique way - on camelback, following ancient desert paths that have connected these sacred sites for millennia.</p>
+                            <div class="row mt-4">
+                                <div class="col-md-3">
+                                    <h5><i class="fas fa-clock text-warning me-2"></i>Duration</h5>
+                                    <p>3-4 hours</p>
+                                </div>
+                                <div class="col-md-3">
+                                    <h5><i class="fas fa-users text-info me-2"></i>Group Size</h5>
+                                    <p>Small groups (max 15)</p>
+                                </div>
+                                <div class="col-md-3">
+                                    <h5><i class="fas fa-language text-success me-2"></i>Languages</h5>
+                                    <p>English, Arabic</p>
+                                </div>
+                                <div class="col-md-3">
+                                    <h5><i class="fas fa-horse text-primary me-2"></i>Transport</h5>
+                                    <p>Camel ride included</p>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <h5 class="mb-3"><i class="fas fa-star text-warning me-2"></i>Camel Ride Highlights</h5>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Traditional desert transport experience</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Panoramic views of the Theban mountains</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Professional camel handlers and guides</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Photo stops at scenic viewpoints</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Notable Tombs -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Notable Tombs</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-crown text-warning me-2"></i>Queen Nefertari</h5>
+                                        <p>The most beautiful tomb in Egypt, with vibrant wall paintings and hieroglyphs.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-star text-warning me-2"></i>Princes' Tombs</h5>
+                                        <p>Tombs of royal princes including sons of Ramesses III.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-gem text-warning me-2"></i>Queen Titi</h5>
+                                        <p>Well-preserved tomb with beautiful religious scenes.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Historical Timeline -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Historical Timeline</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card h-100 d-flex flex-column justify-content-center align-items-center text-center">
+                                    <i class="fas fa-history text-primary mb-3" style="font-size: 2rem;"></i>
+                                    <h5 class="mb-3">New Kingdom Period</h5>
+                                    <p class="mb-0">Construction began during the 18th dynasty (around 1550 BCE)</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100 d-flex flex-column justify-content-center align-items-center text-center">
+                                    <i class="fas fa-crown text-primary mb-3" style="font-size: 2rem;"></i>
+                                    <h5 class="mb-3">Peak Usage</h5>
+                                    <p class="mb-0">Most active during the reign of Ramesses I to Ramesses XI (1292-1075 BCE)</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100 d-flex flex-column justify-content-center align-items-center text-center">
+                                    <i class="fas fa-search text-primary mb-3" style="font-size: 2rem;"></i>
+                                    <h5 class="mb-3">Modern Discovery</h5>
+                                    <p class="mb-0">Rediscovered in 1903, with major excavations in the 20th century</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Visitor Services -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Visitor Services</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-ticket-alt text-success me-2"></i>Ticket Office</h5>
+                                        <p>Purchase entry tickets and special permits for Nefertari's tomb</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-umbrella-beach text-success me-2"></i>Rest Areas</h5>
+                                        <p>Shaded rest areas and refreshment stands available</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-info-circle text-success me-2"></i>Information Center</h5>
+                                        <p>Get maps, guides, and historical information</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Art & Architecture -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Art & Architecture</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-paint-brush text-warning me-2"></i>Wall Paintings</h5>
+                                        <p>Exquisite wall paintings depicting scenes from the Book of the Dead and daily life.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-dungeon text-warning me-2"></i>Tomb Design</h5>
+                                        <p>Rock-cut tombs with multiple chambers and decorated corridors.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-scroll text-warning me-2"></i>Hieroglyphs</h5>
+                                        <p>Ancient Egyptian texts covering walls with prayers and spells.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Photo Gallery -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Photo Gallery</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="gallery-img">
+                                    <img src="./images/Valley of the Queens Entrance.jpg" alt="Valley of the Queens Entrance" class="img-fluid">
+                                    <div class="gallery-overlay">
+                                        <h5 class="text-white">Main Entrance</h5>
+                                        <p class="text-white-50 mb-0">The grand entrance to the Valley</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="gallery-img">
+                                    <img src="./images/Queen Nefertari Tomb.jpg" alt="Queen Nefertari Tomb" class="img-fluid">
+                                    <div class="gallery-overlay">
+                                        <h5 class="text-white">Nefertari's Tomb</h5>
+                                        <p class="text-white-50 mb-0">The most beautiful tomb in Egypt</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="gallery-img">
+                                    <img src="./images/Wall Paintings.jpg" alt="Wall Paintings" class="img-fluid">
+                                    <div class="gallery-overlay">
+                                        <h5 class="text-white">Wall Paintings</h5>
+                                        <p class="text-white-50 mb-0">Detailed hieroglyphic artwork</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Photography Tips -->
+                    <section class="mb-5 " data-aos="fade-up">
+                        <h2 class="section-title">Photography Tips</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-sun text-success me-2"></i>Best Time</h5>
+                                        <p>Visit early morning for optimal lighting and fewer crowds.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-camera text-success me-2"></i>Permits</h5>
+                                        <p>Special photography permits required for certain tombs.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-map-marked-alt text-success me-2"></i>Best Spots</h5>
+                                        <p>Valley entrance, mountain backdrop, and tomb facades.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Important Tips -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Important Tips</h2>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-check-circle text-success me-2"></i>Do's</h5>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Book Nefertari tomb in advance</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Bring water and sun protection</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Wear comfortable walking shoes</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Respect site regulations</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-card">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-times-circle text-danger me-2"></i>Don'ts</h5>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="mb-2"><i class="fas fa-times text-danger me-2"></i>Touch tomb walls or paintings</li>
+                                            <li class="mb-2"><i class="fas fa-times text-danger me-2"></i>Use flash photography</li>
+                                            <li class="mb-2"><i class="fas fa-times text-danger me-2"></i>Enter restricted areas</li>
+                                            <li class="mb-2"><i class="fas fa-times text-danger me-2"></i>Leave marked paths</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Location -->
+                    <section class="mb-5" data-aos="fade-up">
+                        <h2 class="section-title">Location</h2>
+                        <div class="card feature-card">
+                            <div class="card-body p-0">
+                                <div class="ratio ratio-16x9">
+                                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3644.9893095990247!2d32.59133847375775!3d25.72815748363537!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14491654c8c34f49%3A0x8476f266d2c6871!2sValley%20of%20the%20Queens!5e0!3m2!1sen!2seg!4v1707437533433!5m2!1sen!2seg" 
+                                        style="border:0;" 
+                                        allowfullscreen="" 
+                                        loading="lazy" 
+                                        referrerpolicy="no-referrer-when-downgrade">
+                                    </iframe>
+                                </div>
+                                <div class="p-3">
+                                    <h5 class="mb-3"><i class="fas fa-map-marker-alt text-primary me-2"></i>Valley of the Queens</h5>
+                                    <p class="mb-2">
+                                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                        West Bank, Luxor, Egypt
+                                    </p>
+                                    <p class="mb-0">
+                                        <i class="fas fa-directions text-primary me-2"></i>
+                                        <a href="https://www.google.com/maps/place/%D9%88%D8%A7%D8%AF%D9%8A+%D8%A7%D9%84%D9%85%D9%84%D9%83%D8%A7%D8%AA%E2%80%AD/@25.7281575,32.5913385,785m/data=!3m1!1e3!4m6!3m5!1s0x14491637e5867d3f:0x275d980c460f6ed2!8m2!3d25.7276584!4d32.5930858!16zL20vMDQyYm1x?entry=ttu&g_ep=EgoyMDI1MDIwNS4xIKXMDSoASAFQAw%3D%3D" 
+                                           target="_blank" 
+                                           class="text-decoration-none">
+                                            Get Directions
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="col-lg-4">
+                    <!-- Contact Information -->
+                    <div class="feature-card contact-info sticky-top" style="top: 2rem;">
+                        <div class="card shadow-lg border-0" style="background: #daa520;">
+                            <div class="card-body p-4">
+                                <h4 class="text-center mb-4" style="color: #fff; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">
+                                    <i class="fas fa-comments me-2"></i>Need Help?
+                                </h4>
+                                <div class="d-grid gap-3">
+                                    <a href="https://wa.me/+201061430805" class="btn btn-primary btn-lg" 
+                                       style="background: rgba(255,255,255,0.95); color: #daa520; font-weight: 600; padding: 20px 30px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fab fa-whatsapp me-2" style="font-size: 1.5rem;"></i>
+                                            <span style="font-size: 1.2rem;">Chat on WhatsApp</span>
+                                        </div>
+                                    </a>
+                                    <a href="mailto:luxorbeyond@gmail.com" class="btn" 
+                                       style="background: rgba(255,255,255,0.2); color: white; font-weight: 500; padding: 20px 30px; border-radius: 50px; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease;">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <i class="fas fa-envelope me-2" style="font-size: 1.3rem;"></i>
+                                            <span style="font-size: 1.2rem;">Email Us</span>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="text-center mt-4" style="color: rgba(255,255,255,0.95); font-size: 0.95rem;">
+                                    <i class="fas fa-clock me-1"></i> Available 24/7
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+</body>
+</html>
